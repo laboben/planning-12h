@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon planning 12 h</title>
+<meta name="claude:search" content="Carnet personnel de planning hospitalier en 12 h. On pose ses jours, nuits, congés et repos sur un calendrier, on note ses horaires réels et on suit les heures en plus. Aussi appelé compte horaires.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4f3;--card:#fff;--ink:#14302f;--mut:#577271;--line:#cfdedc;--acc:#0b6e69;--on:#fff;--J:#ffd66b;--N:#2b3a78;--CA:#9fdcb4;--RTT:#c9b8ee;--MA:#f4ada6;--F:#a9d4f2;--GE:#f6bfdc;--CSN:#ffc59e;--P:#ffe9a8;--TR:#8fdbe0;--M:#ffe08a;--S:#f7b267;--H:#ffd66b;--W:#d9c9f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1e1e;--card:#182b2b;--ink:#e6f2f0;--mut:#9bb8b5;--line:#2c4746;--acc:#5cc9c0;--on:#0f1e1e;--N:#5467b8}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1e1e;--card:#182b2b;--ink:#e6f2f0;--mut:#9bb8b5;--line:#2c4746;--acc:#5cc9c0;--on:#0f1e1e;--N:#5467b8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:14px}
+h1{font-size:1.5rem;margin:4px 0 12px}
+section,details{background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px;min-width:0}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid b{text-align:center;color:var(--mut);font-size:.8rem}
+.d{height:56px;padding:4px 0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden}
+.d i{font-style:normal;font-size:.75rem;width:90%;border-radius:5px;color:#14302f}
+.d.sel{border:2px solid var(--acc)}
+.d.auj span{text-decoration:underline;font-weight:700}
+.d.fe span{color:#d0342c;font-weight:700}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.types button{border-bottom:5px solid var(--c);font-size:.85rem;padding:8px 2px}
+.types [data-t=X]{grid-column:1/-1;color:#d0342c;border:1px solid #d0342c}
+.types .on{background:var(--acc);color:var(--on)}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+label{font-size:.82rem;color:var(--mut);display:flex;flex-direction:column;gap:3px;justify-content:flex-end}
+label input{color:var(--ink);width:100%}
+dl{display:grid;grid-template-columns:1fr auto;gap:5px;margin:0}
+dd{margin:0;font-weight:700;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:6px}
+th,td{padding:5px 3px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;text-transform:capitalize}
+th{color:var(--mut);font-weight:700}
+tr.cur td{font-weight:700}
+#rep td:first-child{text-transform:none;white-space:normal}
+#rep th,#rep td{font-size:.8rem;padding:5px 2px}
+#rep td.st{text-align:center;font-weight:700;border-radius:6px;font-size:.76rem}
+.st.ok{background:rgba(46,160,67,.28)}
+.st.warn{background:rgba(240,160,30,.32)}
+.st.bad{background:rgba(220,60,50,.32)}
+textarea{width:100%;height:80px;margin:8px 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;margin-bottom:8px;z-index:2}
+.tabs [aria-selected=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Mon planning 12 h</h1>
+<div class="tabs" id="tabs" role="tablist"><button role="tab" data-v="plan">Planning</button><button role="tab" data-v="oat">OAT</button><button role="tab" data-v="paie">Paie</button><button role="tab" data-v="reg">Réglages</button></div>
+<section data-o="plan">
+<div class="nav"><button id="prev" aria-label="Mois précédent">‹</button><strong id="titre"></strong><button id="next" aria-label="Mois suivant">›</button></div>
+<div class="grid" id="cal"></div>
+</section>
+<section data-o="plan">
+<strong id="jour"></strong>
+<div class="types" id="types"></div>
+<details style="margin:0 0 8px;padding:0"><summary>Légende des codes</summary><p id="leg" style="font-size:.85rem;margin:6px 0"></p></details>
+<label id="jusquL">Congé jusqu’au (inclus, 2 mois maximum)<input type="date" id="jusqu"></label>
+<div id="heures" class="row">
+<label>Début réel<input type="time" id="deb"></label>
+<label>Fin réelle<input type="time" id="fin"></label>
+<label>Pause non payée (min)<input type="number" id="pause" min="0"></label>
+</div>
+<label style="margin-top:8px">Heures sup payées (hors OAT)<input type="number" id="hs" min="0" step="0.25" placeholder="0"></label>
+<label style="margin-top:8px"><span id="hrt">Heures sup à récupérer (h, hors OAT) : calculées si l’horaire réel dépasse le poste</span><input type="number" id="hr" min="0" step="0.25" placeholder="0"></label>
+<label style="margin-top:8px" id="hql">Heures récupérées sur ce poste (h) : calculées si l’horaire réel est plus court<input type="number" id="hq" min="0" step="0.25" placeholder="0"></label>
+<label style="margin-top:8px">Note<input id="note" placeholder="Ex. : transmissions prolongées"></label>
+<div style="margin-top:10px"><strong>Événements du jour</strong><div id="evl"></div><div style="display:flex;gap:6px;margin-top:6px"><input id="evn" placeholder="Ex. : réunion de service 14 h" style="flex:1" aria-label="Nouvel événement"><button id="eva">Ajouter</button></div></div>
+</section>
+<section data-o="plan"><strong>Ce mois</strong><dl id="mois"></dl></section>
+<section data-o="oat"><div class="nav"><button data-m="-12" aria-label="Année précédente">‹</button><strong id="antitre"></strong><button data-m="12" aria-label="Année suivante">›</button></div><dl id="an"></dl>
+<strong style="display:block;margin-top:14px">Contrôle des repos et congés</strong>
+<div style="overflow-x:auto"><table id="rep"></table></div>
+<p style="font-size:.8rem;color:var(--mut);margin:6px 0 0">✓ conforme · ▲ à poser ou à récupérer · ✕ dépassé</p>
+<strong style="display:block;margin-top:14px">Compte horaire par mois</strong>
+<div style="overflow-x:auto"><table id="mens"></table></div></section>
+<section data-o="paie"><div class="nav"><button data-m="-1" aria-label="Mois précédent">‹</button><strong id="ptitre"></strong><button data-m="1" aria-label="Mois suivant">›</button></div><dl id="paie"></dl>
+<details style="padding:8px 0 0;margin:0"><summary>Montants de mon bulletin</summary><div class="row" id="pp" style="margin-top:8px"></div>
+<p>Base : temps plein, bulletin de septembre 2026. Les nuits, dimanches et fériés du mois précédent (M−1) sont payés ce mois-ci, les heures sup payées du mois M−2. Estimation : le calcul des heures sup reste à vérifier sur un vrai bulletin, et les absences (hors congé naissance) ou rappels ne sont pas pris en compte.</p></details></section>
+<section data-o="reg"><strong>OAT et compteurs</strong><div id="opts" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0"></div><dl id="cible"></dl></section>
+<section data-o="reg"><strong>Mes codes personnalisés</strong><div id="cclist"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
+<label>Code (court)<input id="ccs" maxlength="6"></label><label>Nom<input id="ccn"></label>
+<label>Type<select id="ccc"><option value="P">Poste travaillé</option><option value="A">Absence valorisée</option><option value="Z">Sans heures</option></select></label>
+<label>Jour pris compté comme<select id="cca"><option value="">–</option><option>RH</option><option>RC</option><option>RP</option><option>RTT</option><option>CA</option></select></label>
+<label>Début (poste)<input type="time" id="ccd" value="07:00"></label><label>Fin (poste)<input type="time" id="ccf" value="19:00"></label>
+<label>RTT généré par poste (h)<input type="number" id="ccr" step="0.01"></label><label>RC généré par poste (h)<input type="number" id="ccrc" step="0.01"></label>
+<label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="ccw" style="width:auto">Week-end compté comme RH</label></div>
+<button id="ccadd">Ajouter ce code</button><p id="ccmsg" role="status"></p></section>
+<details data-o="reg" open>
+<summary>Réglages et sauvegarde</summary>
+<div class="row" style="margin-top:8px">
+<label>Quotité de travail (%)<input type="number" id="quot"></label>
+<label hidden style="display:none">Durée d’une garde (h)<input type="number" id="duree" step="0.25"></label>
+<label>Absences (h par jour, 0 = base 7 h × quotité)<input type="number" id="va" step="0.25"></label>
+</div>
+<p>OAT selon le guide GTT du CHU (fiches 2, 3, 8, 15, 24) : calcul par le calendrier de l’année (repos hebdomadaires, 25 CA, 11 fériés ou fériés ouvrés, 2 jours de sujétion à 19 dimanches ou fériés, journée de solidarité) × 7 h × quotité. Nuit fixe : 1476 h si au moins 90 % de l’OAT de nuit est réalisé. Sinon, chaque nuit compte × 1,076. Une absence vaut sa base quotidienne. Les CA et RTT sont déjà déduits de l’OAT et n’ajoutent pas d’heures. Une nuit compte à sa date de début. Le temps partiel est appliqué au prorata. Vérifie avec le guide GTT de ton établissement.</p>
+<textarea id="sauv" aria-label="Sauvegarde" placeholder="Colle ici une sauvegarde pour la restaurer"></textarea>
+<button id="exp">Afficher ma sauvegarde</button> <button id="imp">Restaurer</button>
+<p id="msg" role="status"></p>
+</details>
+</main>
+<script>
+const T={J:['M2','07:00','19:00','M2 : 7 h à 19 h'],P:['M2’','07:15','19:15','M2’ : 7 h 15 à 19 h 15'],TR:['T','09:00','16:42','T (transverse) : 9 h à 16 h 42'],N:['N','19:00','07:00','N : nuit, 19 h à 7 h'],M:['M','06:45','14:27','M : matin, 6 h 45 à 14 h 27'],S:['S','13:18','21:00','S : soir, 13 h 18 à 21 h'],H:['12H','07:30','19:30','12H : 7 h 30 à 19 h 30'],W:['W','07:00','19:00','W : poste de remplacement'],R:['RH',0,0,'RH : repos hebdomadaire'],RC:['RC',0,0,'RC : repos de cycle (repos jour)'],RP:['RP',0,0,'RP : récupération temps partiel'],RQ:['RQ',0,0,'RQ : repos à qualifier'],FE:['FE',0,0,'FE : récupération de jour férié'],RR:['RR',0,0,'RR : récupération d’heures supplémentaires'],CA:['CA',0,0,'CA : congé annuel'],RTT:['RTT',0,0,'RTT : réduction du temps de travail'],MA:['ML',0,0,'ML : absence maladie'],F:['Form.',0,0,'Formation'],GE:['Garde enf.',0,0,'Garde d’enfant (autorisation d’absence)'],CSN:['Naiss.',0,0,'Congé supplémentaire de naissance'],X:['Supprimer ce jour']};
+const $=id=>document.getElementById(id);
+let S={j:{},duree:12,va:0,quot:100,reg:'mixte',frac:0,djf:'auto',ca:'auto',ge:6,hab:0,trajet:0,d2:'',q2:100,d3:'',q3:100,csn:7,rr:12,rrs:0,ev:{},cc:[]},ok=true;
+try{const s=localStorage.getItem('plan12');if(s)S={...S,...JSON.parse(s)}}catch(e){ok=false}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let auj=new Date(),vue=new Date(auj.getFullYear(),auj.getMonth(),1),sel=iso(auj);
+function save(){try{localStorage.setItem('plan12',JSON.stringify(S))}catch(e){ok=false}if(!ok)$('msg').textContent='Ce navigateur n’enregistre pas : garde une copie de ta sauvegarde.'}
+const SH=['J','P','TR','M','S','H','W'],G=t=>SH.includes(t)||t==='N',mn=s=>{const[h,n]=s.split(':');return +h*60+ +n},std=t=>((mn(T[t][2])-mn(T[t][1])+1440)%1440)/60;
+const GEN={J:{rc:5},P:{rc:5},TR:{rtt:.7},N:{rc:5},H:{rc:5}},CMP={R:'RH',RC:'RC',RP:'RP',RTT:'RTT',CA:'CA'},WE={CSN:1},ABSC={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function autoHr(e){if(!G(e.t)||!e.d||!e.f)return 0;const dur=((mn(e.f)-mn(e.d)+1440)%1440-(+e.p||0))/60;return Math.max(0,Math.round((dur-std(e.t)-(+e.hs||0))*100)/100)}
+function hrOf(e){return e.t==='RR'?(+e.hr||0):(e.hr!==undefined&&e.hr!==''?(+e.hr||0):autoHr(e))}
+function autoRec(e){if(!G(e.t)||!e.d||!e.f)return 0;const dur=((mn(e.f)-mn(e.d)+1440)%1440)/60;return Math.max(0,Math.round((std(e.t)-dur)*100)/100)}
+function recOf(e){return e.t==='RR'||!G(e.t)?0:(e.hq!==undefined&&e.hq!==''?(+e.hq||0):autoRec(e))}
+function applyCodes(){
+ for(const k of Object.keys(T))if(/^u\d/.test(k)){delete T[k];delete GEN[k];delete CMP[k];delete WE[k];delete ABSC[k]}
+ const X=T.X;delete T.X;SH.length=7;
+ for(const c of S.cc||[]){const p=c.cat==='P';T[c.k]=[c.s,p?c.d:0,p?c.f:0,c.s+' : '+c.n+(p?' ('+c.d+' à '+c.f+')':'')];
+  if(p)SH.push(c.k);if(c.cat==='A')ABSC[c.k]=1;GEN[c.k]={rtt:+c.rtt||0,rc:+c.rc||0};if(c.as)CMP[c.k]=c.as;if(c.we)WE[c.k]=1}
+ T.X=X}
+applyCodes();
+let NC=1;
+const absH=()=>+S.va||7*S.quot/100;
+const calc=(e,k)=>{const r=calc0(e,k);return e.t==='N'?[r[0]*NC,r[1]*NC]:r};
+function calc0(e,k){
+ if(e.t==='CSN'){const d=new Date(k+'T12:00'),h=d.getDay()%6&&!feries(d.getFullYear()).has(k)?(+S.csn||absH()):0;return[h,h]}
+ if(G(e.t)){
+  const hab=(+S.hab||0)/60;
+  if(!e.d||!e.f)return[std(e.t)+hab,std(e.t)+hab];
+  const m=s=>{const[h,n]=s.split(':');return +h*60+ +n};
+  return[((m(e.f)-m(e.d)+1440)%1440-(+e.p||0))/60+hab,std(e.t)+hab];
+ }
+ const h=(['MA','F','GE'].includes(e.t)||ABSC[e.t])?absH():0;return[h,h];
+}
+const fmt=h=>{const m=Math.round(Math.abs(h)*60);return(h<0&&m?'−':'')+Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+function totaux(prefixe){
+ let r=0,p=0,sup=0,hra=0,hrr=0,c={};
+ for(const[k,e]of Object.entries(S.j))if(k.startsWith(prefixe)){const[a,b]=calc(e,k),h=+e.hs||0,q=hrOf(e),x=h+(e.t==='RR'?0:q);r+=Math.max(0,a-x);const rq=recOf(e);p+=x&&x>=a?0:Math.max(0,b-rq);sup+=h;hrr+=rq;if(e.t==='RR')hrr+=q;else hra+=q;c[e.t]=(c[e.t]||0)+1}
+ return{r,p,sup,hra,hrr,c};
+}
+function feries(y){
+ const a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114,p=new Date(y,Math.floor(n/31)-1,n%31+1);
+ const f=[[0,1],[4,1],[4,8],[6,14],[7,15],[10,1],[10,11],[11,25]].map(([mo,d])=>iso(new Date(y,mo,d)));
+ for(const d of[1,39,50])f.push(iso(new Date(y,p.getMonth(),p.getDate()+d)));
+ return new Set(f);
+}
+function regles(y){
+ const F=feries(y),dj=new Set();let N=0,nh=0,hors=0;
+ const dim=d=>!d.getDay()||F.has(iso(d));
+ for(const[k,e]of Object.entries(S.j)){
+  if(!k.startsWith(y+'-'))continue;
+  const d=new Date(k+'T12:00'),w=d.getDay(),mo=d.getMonth();
+  if(G(e.t)){
+   const nuit=e.d&&e.f&&mn(e.f)<=mn(e.d);
+   if(e.t==='N'){N++;nh+=e.d&&e.f?((mn(e.f)-mn(e.d)+1440)%1440)/60:std('N')}
+   if(dim(d))dj.add(k);
+   if(nuit||e.t==='N'&&!e.d){const s2=new Date(y,mo,d.getDate()+1);if(dim(s2)&&s2.getFullYear()===y)dj.add(iso(s2))}
+  }else if((+e.hs||hrOf(e))&&dim(d))dj.add(k);
+  if(e.t==='CA'&&w%6&&!F.has(k)&&(mo<4||mo>9))hors++;
+ }
+ const df=dj.size,niveau=S.djf==='auto'?(df>=19?2:df>=10?1:0):+S.djf;
+ const kc=S.ca==='auto'?(hors>=6?2:hors>=3?1:0)+(+S.frac?1:0):S.ca-25;
+ let per=[[iso(new Date(y,0,1)),+S.quot]];
+ if(S.d2&&S.d2.startsWith(y+'-'))per.push([S.d2,+S.q2]);
+ if(S.d3&&S.d3.startsWith(y+'-'))per.push([S.d3,+S.q3]);
+ per.sort((a,b)=>a[0]<b[0]?-1:1);
+ let oat=0,qm=0,caPris=0,rp=0;
+ per.forEach(([a,q],i)=>{
+  const da=new Date(a+'T12:00'),db=i+1<per.length?new Date(per[i+1][0]+'T12:00'):new Date(y+1,0,1,12);
+  let cal=0,we=0,fer=0;
+  for(let d=new Date(da);d<db;d.setDate(d.getDate()+1)){cal++;if(!d.getDay()||d.getDay()===6)we++;if(F.has(iso(d))&&(niveau>0||d.getDay()%6))fer++}
+  const last=i+1===per.length,bm=db.getMonth()+(db.getDate()>1?1:0)-da.getMonth(),ca=last?25-caPris:2*bm;
+  caPris+=ca;
+  const jours=cal-we-ca-fer-(last?kc+(niveau===2?2:0):0),base=7*q/100;
+  rp+=jours*(100-q)/100;
+  oat+=jours*base+(i===0?base:0);qm+=q*cal;
+ });
+ qm/=(y%4?365:366);
+ const nuitOAT=(1476-6.5*kc)*qm/100,excl=S.reg==='nuit'||S.reg!=='jour'&&nh>0&&nh>=.9*nuitOAT;
+ return{df,N,nh,rp,fr:kc,q:qm,night:excl,oat:excl?nuitOAT:oat,rc:niveau===2&&!excl?2:0};
+}
+const P={ti:['Traitement indiciaire',2417.08],cti:['Complément (CTI)',241.21],prime:['Prime spécifique',90],csg:['Indemnité CSG',19.57],insa:['Insalubrité',11.36],spec:['Indemnité spécifique',178.65],tr:['Transfert primes-points',32.42],pas:['Taux d’impôt (%)',5.1]};
+const val=k=>(S.p&&S.p[k]!==undefined)?S.p[k]:P[k][1];
+const arr=x=>Math.round(x*100)/100,eur=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+function paie(y,m){
+ const pre=iso(new Date(y,m-1,1)).slice(0,7),pre2=iso(new Date(y,m-2,1)).slice(0,7);let nu=0,di=0,hj=0,hn=0,hd=0;
+ const rouge=d=>!d.getDay()||feries(d.getFullYear()).has(iso(d));
+ for(const[k,e]of Object.entries(S.j)){
+  const p1=k.startsWith(pre),p2=k.startsWith(pre2);if(!p1&&!p2)continue;
+  const hs=+e.hs||0,jour=new Date(k+'T12:00');
+  if(G(e.t)&&e.d&&e.f){
+   const a=mn(e.d),len=(mn(e.f)-a+1440)%1440,b=a+len,debutHs=b-hs*60;
+   for(let t=a;t<b;t+=15){
+    const q=Math.min(15,b-t)/60,h=(t%1440)/60,r=rouge(new Date(jour.getFullYear(),jour.getMonth(),jour.getDate()+Math.floor(t/1440)));
+    if(t>=debutHs){if(p2){if(h>=21||h<7)hn+=q;else if(r)hd+=q;else hj+=q}}
+    else if(p1){if(h>=21||h<6)nu+=q;if(r)di+=q}
+   }
+   if(p2)hj+=Math.max(0,hs-len/60);
+  }else if(hs&&p2){rouge(jour)?hd+=hs:hj+=hs}
+ }
+ const tous=Object.keys(S.j).filter(k=>S.j[k].t==='CSN').sort(),mois=iso(new Date(y,m,1)).slice(0,7);
+ const csn=tous.filter(k=>k.startsWith(mois)).slice(0,30);
+ const f=1-csn.reduce((s,k)=>s+(tous.indexOf(k)<30?.3:.4)/30,0),v=k=>arr(val(k)*f);
+ const ti=v('ti'),th=val('ti')*12/1820;
+ const nuit=arr(nu*arr(th*.25)),dim=arr(di/8*60),sup=arr(th*1.26*(hj+2*hn+hd*5/3));
+ const primes=v('prime')+v('csg')+v('insa')+v('spec')-v('tr')+nuit+dim;
+ const brut=arr(ti+v('cti')+primes+sup),base=brut*.9825;
+ const nd=arr(base*.024),crds=arr(base*.005),cs=arr(base*.068)+nd+crds;
+ const ret=arr((ti+v('cti'))*.111),rafp=arr(Math.min(ti*.2,v('cti')+primes+sup)*.05),red=arr(sup*.1131);
+ const net=arr(brut-cs-ret-rafp+red),imp=net+nd+crds-sup,impot=arr(Math.max(0,imp)*val('pas')/100);
+ return[['Jours de congé naissance ce mois',csn.length],['Nuit ('+fmt(nu)+')',eur(nuit)],['Dimanches et fériés ('+fmt(di)+')',eur(dim)],['Heures sup ('+fmt(hj+hn+hd)+')',eur(sup)],['Brut',eur(brut)],['Cotisations, réduction HS déduite',eur(arr(cs+ret+rafp-red))],['Net avant impôt',eur(net)],['Prélèvement à la source',eur(impot)],['Net à payer estimé',eur(arr(net-impot))]];
+}
+function champs(){$('pp').innerHTML=Object.entries(P).map(([k,v])=>`<label>${v[0]}<input type="number" step="0.01" data-p="${k}" value="${val(k)}"></label>`).join('')}
+const lignes=a=>a.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+function repos(y){
+ const F=feries(y),g=regles(y);let rtt=0,rc=0,hra=0,hrr=0,p={RTT:0,RC:0,RP:0,RH:0,CA:0};
+ for(const[k,e]of Object.entries(S.j)){
+  if(!k.startsWith(y+'-'))continue;
+  const w=new Date(k+'T12:00').getDay(),ge=GEN[e.t]||{},c=CMP[e.t];
+  rtt+=ge.rtt||0;rc+=ge.rc||0;if(e.t==='RR')hrr+=hrOf(e);else hra+=hrOf(e);hrr+=recOf(e);
+  if(c==='CA'){if(w%6&&!F.has(k))p.CA++}else if(c)p[c]++;
+  if(c!=='RH'&&WE[e.t]&&!(w%6))p.RH++;
+ }
+ let we=0;for(let d=new Date(y,0,1);d.getFullYear()===y;d.setDate(d.getDate()+1))if(!(d.getDay()%6))we++;
+ return[['CA (jours ouvrés)',25+g.fr,p.CA],['RTT',rtt/7,p.RTT],['RC',rc/7,p.RC],['RH',we,p.RH],['RP',g.rp,p.RP],['Heures à récupérer (h)',(+S.rrs||0)+hra,hrr,'À récupérer']];
+}
+function evUI(){const a=S.ev[sel]||[];$('evl').innerHTML=a.map((t,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0"><span>${esc(t)}</span><button data-ev="${i}" aria-label="Supprimer cet événement">×</button></div>`).join('')}
+function ccUI(){$('cclist').innerHTML=(S.cc||[]).map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0"><span>${c.s} : ${c.n}</span><button data-del="${c.k}">Supprimer</button></div>`).join('')||'<p>Aucun code ajouté.</p>'}
+const vus={};
+function pose(id,h){if(vus[id]!==h){vus[id]=h;$(id).innerHTML=h}}
+function rendu(){
+ const y=vue.getFullYear(),m=vue.getMonth();NC=regles(y).night?1:1.076;
+ $('titre').textContent=vue.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+ let h=['L','M','M','J','V','S','D'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat((vue.getDay()+6)%7);
+ const F=feries(y);
+ for(let n=1;n<=new Date(y,m+1,0).getDate();n++){
+  const k=iso(new Date(y,m,n)),e=S.j[k],t=e&&e.t;
+  const col=t?`background:var(--${t},var(--line));${t==='N'?'color:#fff':''}`:'';
+  h+=`<button class="d${k===sel?' sel':''}${k===iso(auj)?' auj':''}${F.has(k)?' fe':''}" data-k="${k}" aria-label="${n} ${t?T[t][0]:''}${S.ev[k]&&S.ev[k].length?' (événement)':''}"><span>${n}${S.ev[k]&&S.ev[k].length?' •':''}</span><i style="${col}">${t?T[t][0]:'&nbsp;'}</i></button>`;
+ }
+ pose('cal',h);
+ const e=S.j[sel]||{};
+ $('jour').textContent=new Date(sel+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ $('leg').innerHTML=Object.entries(T).filter(([k])=>k!=='X').map(([k,v])=>'<b>'+v[3].split(' : ')[0]+'</b> '+(v[3].split(' : ')[1]||'')).join('<br>');
+ pose('types',Object.entries(T).map(([k,v])=>`<button data-t="${k}" class="${e.t===k?'on':''}" title="${v[3]||v[0]}" style="--c:var(--${k},var(--line))">${v[0]}</button>`).join(''));
+ $('jusquL').style.display=e.t==='CSN'?'':'none';$('jusqu').value='';
+ $('heures').style.display=G(e.t)?'':'none';
+ $('deb').value=e.d||'';$('fin').value=e.f||'';$('pause').value=e.p||0;$('note').value=e.n||'';
+ $('note').disabled=!e.t;$('hs').value=e.hs||'';$('hq').value=(e.hq===undefined||e.hq==='')?'':e.hq;$('hq').placeholder=autoRec(e)>0?'Auto : '+autoRec(e).toLocaleString('fr-FR'):'0';$('hql').style.display=G(e.t)?'':'none';
+ $('hr').value=(e.hr===undefined||e.hr==='')?'':e.hr;$('hr').placeholder=e.t&&e.t!=='RR'&&autoHr(e)>0?'Auto : '+autoHr(e).toLocaleString('fr-FR'):'0';$('hr').disabled=!e.t;$('hrt').textContent=e.t==='RR'?'Heures récupérées par ce RR (h)':'Heures sup à récupérer (h, hors OAT) : calculées si l’horaire réel dépasse le poste';$('hs').disabled=!e.t;evUI();
+ const a=totaux(iso(vue).slice(0,7)),an=totaux(y+'-');
+ $('mois').innerHTML=lignes([['Heures comptées dans l’OAT',fmt(a.r)],['Heures sup payées (plafond 20 h)',fmt(a.sup)],['HS à récupérer : acquises / récupérées',fmt(a.hra)+' / '+fmt(a.hrr)],['Heures prévues',fmt(a.p)],['Écart (réel − prévu)',fmt(a.r-a.p)],['Jours / nuits',SH.reduce((u,t)=>u+(a.c[t]||0),0)+' / '+(a.c.N||0)],['Temps de trajet',fmt((SH.reduce((u,t)=>u+(a.c[t]||0),0)+(a.c.N||0))*2*S.trajet/60)]]);
+ $('ptitre').textContent='Paie estimée de '+vue.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+ $('paie').innerHTML=lignes(paie(y,m));
+ $('antitre').textContent='Année '+y;
+ {let cum=0,tr='<tr><th>Mois<th>Compteur<th>Écart<th>Cumul<th>Sup</tr>';
+  for(let i=0;i<12;i++){const t=totaux(y+'-'+String(i+1).padStart(2,'0')),vide=!t.r&&!t.p&&!t.sup;cum+=t.r;
+   tr+=`<tr${i===m?' class="cur"':''}><td>${new Date(y,i,1).toLocaleDateString('fr-FR',{month:'short'})}<td>${vide?'–':fmt(t.r)}<td>${vide?'–':fmt(t.r-t.p)}<td>${cum?fmt(cum):'–'}<td>${t.sup?fmt(t.sup):'–'}</tr>`}
+  $('mens').innerHTML=tr}
+ $('rep').innerHTML='<tr><th>Repos<th>Droit<th>Posés<th>Statut</tr>'+repos(y).map(([n,d,p,v])=>{const e=Math.round((p-d)*10)/10;return `<tr><td>${n}<td>${(Math.round(d*10)/10).toLocaleString('fr-FR')}<td>${p}<td class="st ${e===0?'ok':e<0?'warn':'bad'}">${e===0?'✓ Conforme':e<0?'▲ '+(v||'À poser'):'✕ Dépassé'}</tr>`}).join('');
+ $('cible').innerHTML=lignes([['OAT cible '+y,fmt(regles(y).oat)],['Dimanches et fériés détectés',regles(y).df]]);
+ const g=regles(y),F2=feries(y),ca=Object.entries(S.j).filter(([k,e])=>k.startsWith(y+'-')&&e.t==='CA'&&new Date(k+'T12:00').getDay()%6&&!F2.has(k)).length;
+ $('an').innerHTML=lignes([['OAT calculée',fmt(g.oat)],['Heures sup à récupérer (solde)',fmt(repos(y)[5][1]-repos(y)[5][2])],['Heures au compteur',fmt(an.r)],['Heures sup payées (plafond 240 h)',fmt(an.sup)],['Reste à faire',fmt(g.oat-an.r)],['Écart réel − prévu',fmt(an.r-an.p)],['Dimanches et fériés travaillés',g.df],['Régime retenu',g.night?'Nuit fixe':(g.N?'Jour, nuits × 1,076':'Jour')],['CA posés (jours ouvrés)',ca+' / '+(25+g.fr)],['Garde d’enfant posée',(an.c.GE||0)+' / '+S.ge],['Jours de fractionnement',g.fr],['Journées de sujétion (19 dim./fériés)',g.rc],['RTT posés',an.c.RTT||0]]);
+}
+$('cal').onclick=ev=>{const b=ev.target.closest('[data-k]');if(b){sel=b.dataset.k;rendu()}};
+$('types').onclick=ev=>{const t=ev.target.dataset.t;if(!t)return;
+ if(t==='X')delete S.j[sel];else{S.j[sel]={t,d:T[t][1],f:T[t][2],p:0,n:(S.j[sel]||{}).n};if(t==='RR')S.j[sel].hr=+S.rr||0}
+ save();rendu()};
+$('jusqu').onchange=ev=>{const fin=ev.target.value;let d=new Date(sel+'T12:00');for(let i=0;i<62&&iso(d)<=fin;i++){S.j[iso(d)]={t:'CSN'};d.setDate(d.getDate()+1)}save();rendu()};
+for(const[id,c]of[['deb','d'],['fin','f'],['pause','p'],['note','n'],['hs','hs'],['hr','hr'],['hq','hq']])$(id).onchange=ev=>{if(S.j[sel]){S.j[sel][c]=ev.target.value;save();rendu()}};
+for(const id of['quot','duree','va']){$(id).value=S[id];$(id).onchange=ev=>{S[id]=+ev.target.value||0;save();rendu()}}
+$('pp').onchange=ev=>{const k=ev.target.dataset.p;S.p={...S.p,[k]:+ev.target.value||0};save();rendu()};
+champs();
+const O=[['reg','Régime horaire',[['jour','Jour'],['mixte','Mixte (automatique)'],['nuit','Nuit fixe']]],['djf','Dimanches et fériés',[['auto','Automatique'],['0','Moins de 10'],['1','10 à 18'],['2','19 et plus']]],['frac','Jour de fractionnement',[['0','Non'],['1','Oui']]],['ca','CA (base OAT)',[['auto','Automatique'],['25','25 jours'],['26','26 jours'],['27','27 jours'],['28','28 jours']]],['ge','Garde d’enfant',[['0','Aucun'],['6','6 jours'],['12','12 jours (parent isolé)']]],['hab','Habillage (min par garde)'],['trajet','Trajet aller (min)'],['rr','Heures récupérées par RR (par défaut)'],['rrs','Heures à récupérer au 1er janvier'],['csn','Congé naissance (h par jour, 0 = base)'],['d2','Quotité : changement le','date'],['q2','Nouvelle quotité (%)'],['d3','2e changement le','date'],['q3','Quotité (%)']];
+function options(){$('opts').innerHTML=O.map(([k,n,c])=>`<label>${n}`+(Array.isArray(c)?`<select data-k2="${k}">${c.map(([v,t])=>`<option value="${v}"${String(S[k])===v?' selected':''}>${t}</option>`).join('')}</select>`:`<input data-k2="${k}" type="${c||'number'}" value="${S[k]}">`)+'</label>').join('')}
+$('opts').onchange=ev=>{const k=ev.target.dataset.k2,v=ev.target.value;S[k]=['reg','djf','ca','d2','d3'].includes(k)?v:+v||0;save();rendu()};
+options();
+$('evl').onclick=ev=>{const i=ev.target.dataset.ev;if(i===undefined)return;S.ev[sel].splice(+i,1);if(!S.ev[sel].length)delete S.ev[sel];save();rendu()};
+$('eva').onclick=()=>{const t=$('evn').value.trim();if(!t)return;(S.ev[sel]=S.ev[sel]||[]).push(t);$('evn').value='';save();rendu()};
+$('cclist').onclick=ev=>{const k=ev.target.dataset.del;if(!k)return;S.cc=S.cc.filter(c=>c.k!==k);for(const d of Object.keys(S.j))if(S.j[d].t===k)delete S.j[d];applyCodes();ccUI();save();rendu()};
+$('ccadd').onclick=()=>{const s=$('ccs').value.trim(),n=$('ccn').value.trim();if(!s||!n){$('ccmsg').textContent='Indique un code et un nom.';return}
+ S.cc=[...(S.cc||[]),{k:'u'+Date.now(),s:esc(s),n:esc(n),cat:$('ccc').value,d:$('ccd').value||'07:00',f:$('ccf').value||'19:00',rtt:+$('ccr').value||0,rc:+$('ccrc').value||0,as:$('cca').value,we:$('ccw').checked}];
+ applyCodes();ccUI();save();rendu();$('ccmsg').textContent='Code ajouté : il apparaît dans le Planning.';for(const id of['ccs','ccn'])$(id).value=''};
+ccUI();
+function onglet(v){for(const e of document.querySelectorAll('[data-o]'))e.hidden=e.dataset.o!==v;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.v===v);scrollTo(0,0)}
+$('tabs').onclick=ev=>{const v=ev.target.dataset.v;if(v)onglet(v)};
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>aller(+b.dataset.m);
+onglet('plan');
+function aller(n){vue=new Date(vue.getFullYear(),vue.getMonth()+n,1);sel=iso(vue);rendu()}
+$('prev').onclick=()=>aller(-1);$('next').onclick=()=>aller(1);
+$('exp').onclick=()=>{$('sauv').value=JSON.stringify(S);$('sauv').select();$('msg').textContent='Copie ce texte et garde-le dans tes notes.'};
+$('imp').onclick=()=>{try{const d=JSON.parse($('sauv').value);if(!d.j)throw 0;S={...S,...d};for(const id of['quot','duree','va'])$(id).value=S[id];applyCodes();ccUI();champs();options();save();rendu();$('msg').textContent='Sauvegarde restaurée.'}catch(e){$('msg').textContent='Texte non reconnu : colle la sauvegarde complète.'}};
+rendu();
+</script>
+</body>
+</html>
