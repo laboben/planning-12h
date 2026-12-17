@@ -278,7 +278,7 @@ let auj=new Date(),vue=new Date(auj.getFullYear(),auj.getMonth(),1),sel=iso(auj)
 let dernier=JSON.stringify(S),rapide=false,pinceau='';const pile=[];
 function save(annul){const n=JSON.stringify(S);if(!annul&&n!==dernier){pile.push(dernier);if(pile.length>30)pile.shift()}dernier=n;$('undo').disabled=!pile.length;try{localStorage.setItem('plan12',JSON.stringify(S))}catch(e){ok=false}if(!ok)$('msg').textContent='Ce navigateur n’enregistre pas : garde une copie de ta sauvegarde.'}
 const SH=['J','P','TR','M','S','H','W'],G=t=>SH.includes(t)||t==='N',mn=s=>{const[h,n]=s.split(':');return +h*60+ +n},std=t=>((mn(T[t][2])-mn(T[t][1])+1440)%1440)/60;
-const GEN={J:{rc:5},P:{rc:5},TR:{rtt:.7},N:{rc:5},H:{rc:5}},CMP={R:'RH',RC:'RC',RP:'RP',RTT:'RTT',CA:'CA'},WE={CSN:1},ABSC={};
+const GEN={J:{rc:5},P:{rc:5},TR:{rtt:.7},N:{rc:5},H:{rc:5}},CMP={R:'RH',RC:'RC',RP:'RP',RTT:'RTT',CA:'CA',FE:'FE'},WE={CSN:1},ABSC={};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function autoHr(e){if(!G(e.t)||!e.d||!e.f)return 0;const dur=((mn(e.f)-mn(e.d)+1440)%1440)/60;return Math.max(0,Math.round((dur-std(e.t)-(+e.hs||0))*100)/100)}
 function hrOf(e){return e.t==='RR'?(+e.hr||0):(e.hr!==undefined&&e.hr!==''?(+e.hr||0):autoHr(e))}
@@ -349,7 +349,7 @@ function regles(y){
  });
  qm/=(y%4?365:366);
  const nuitOAT=(1476-6.5*kc)*qm/100,excl=S.reg==='nuit'||S.reg!=='jour'&&nh>0&&nh>=.9*nuitOAT;
- return{df,N,nh,rp,fr:kc,q:qm,night:excl,oat:excl?nuitOAT:oat,rc:niveau===2&&!excl?2:0};
+ return{df,N,nh,rp,niv:niveau,fr:kc,q:qm,night:excl,oat:excl?nuitOAT:oat,rc:niveau===2&&!excl?2:0};
 }
 const P={ti:['Traitement indiciaire',0],cti:['Complément (CTI)',0],prime:['Prime spécifique',0],csg:['Indemnité CSG',0],insa:['Insalubrité',0],spec:['Indemnité spécifique',0],tr:['Transfert primes-points',0],pas:['Taux d’impôt (%)',0]};
 const val=k=>(S.p&&S.p[k]!==undefined)?S.p[k]:P[k][1];
@@ -385,7 +385,7 @@ function paie(y,m){
 function champs(){$('pp').innerHTML=Object.entries(P).map(([k,v])=>`<label>${v[0]}<input type="number" step="0.01" data-p="${k}" value="${val(k)}"></label>`).join('')}
 const lignes=a=>a.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
 function repos(y){
- const F=feries(y),g=regles(y);let rtt=0,rc=0,hra=0,hrr=0,p={RTT:0,RC:0,RP:0,RH:0,CA:0};
+ const F=feries(y),g=regles(y);let rtt=0,rc=0,hra=0,hrr=0,p={RTT:0,RC:0,RP:0,RH:0,CA:0,FE:0};
  for(const[k,e]of Object.entries(S.j)){
   if(!k.startsWith(y+'-'))continue;
   const w=new Date(k+'T12:00').getDay(),ge=GEN[e.t]||{},c=CMP[e.t];
@@ -394,7 +394,7 @@ function repos(y){
   if(c!=='RH'&&WE[e.t]&&!(w%6))p.RH++;
  }
  let we=0;for(let d=new Date(y,0,1);d.getFullYear()===y;d.setDate(d.getDate()+1))if(!(d.getDay()%6))we++;
- return[['CA (jours ouvrés)',25+g.fr,p.CA],['RTT',rtt/7,p.RTT],['RC',rc/7,p.RC],['RH',we,p.RH],['RP',g.rp,p.RP],['Heures à récupérer (h)',(+S.rrs||0)+hra,hrr,'À récupérer']];
+ return[['CA (jours ouvrés)',25+g.fr,p.CA],['RTT',rtt/7,p.RTT],['RC',rc/7,p.RC],['RH',we,p.RH],['RP',g.rp,p.RP],['Jours fériés (FE)',(g.niv>0||g.night)?11:[...F].filter(k=>new Date(k+'T12:00').getDay()%6).length,p.FE],['Heures à récupérer (h)',(+S.rrs||0)+hra,hrr,'À récupérer']];
 }
 function evUI(){const a=S.ev[sel]||[];$('evl').innerHTML=a.map((t,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0"><span>${esc(t)}</span><button data-ev="${i}" aria-label="Supprimer cet événement">×</button></div>`).join('')}
 function ccUI(){$('cclist').innerHTML=(S.cc||[]).map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0"><span>${c.s} : ${c.n}</span><button data-del="${c.k}">Supprimer</button></div>`).join('')||'<p>Aucun code ajouté.</p>'}
@@ -432,7 +432,7 @@ function rendu(){
  $('rep').innerHTML='<tr><th>Repos<th>Droit<th>Posés<th>Statut</tr>'+repos(y).map(([n,d,p,v])=>{const e=Math.round((p-d)*10)/10;return `<tr><td>${n}<td>${(Math.round(d*10)/10).toLocaleString('fr-FR')}<td>${p}<td class="st ${e===0?'ok':e<0?'warn':'bad'}">${e===0?'✓ Conforme':e<0?'▲ '+(v||'À poser'):'✕ Dépassé'}</tr>`}).join('');
  $('cible').innerHTML=lignes([['OAT cible '+y,fmt(regles(y).oat)],['Dimanches et fériés détectés',regles(y).df]]);
  const g=regles(y),F2=feries(y),ca=Object.entries(S.j).filter(([k,e])=>k.startsWith(y+'-')&&e.t==='CA'&&new Date(k+'T12:00').getDay()%6&&!F2.has(k)).length;
- $('an').innerHTML=lignes([['OAT calculée',fmt(g.oat)],['Heures sup à récupérer (solde)',fmt(repos(y)[5][1]-repos(y)[5][2])],['Heures au compteur',fmt(an.r)],['Heures sup payées (plafond 240 h)',fmt(an.sup)],['Reste à faire',fmt(g.oat-an.r)],['Écart réel − prévu',fmt(an.r-an.p)],['Dimanches et fériés travaillés',g.df],['Régime retenu',g.night?'Nuit fixe':(g.N?'Jour, nuits × 1,076':'Jour')],['CA posés (jours ouvrés)',ca+' / '+(25+g.fr)],['Garde d’enfant posée',(an.c.GE||0)+' / '+S.ge],['Jours de fractionnement',g.fr],['Journées de sujétion (19 dim./fériés)',g.rc],['RTT posés',an.c.RTT||0]]);
+ $('an').innerHTML=lignes([['OAT calculée',fmt(g.oat)],['Heures sup à récupérer (solde)',fmt(repos(y)[6][1]-repos(y)[6][2])],['Heures au compteur',fmt(an.r)],['Heures sup payées (plafond 240 h)',fmt(an.sup)],['Reste à faire',fmt(g.oat-an.r)],['Écart réel − prévu',fmt(an.r-an.p)],['Dimanches et fériés travaillés',g.df],['Régime retenu',g.night?'Nuit fixe':(g.N?'Jour, nuits × 1,076':'Jour')],['CA posés (jours ouvrés)',ca+' / '+(25+g.fr)],['Garde d’enfant posée',(an.c.GE||0)+' / '+S.ge],['Jours de fractionnement',g.fr],['Journées de sujétion (19 dim./fériés)',g.rc],['RTT posés',an.c.RTT||0]]);
 }
 const saisi=e=>+e.hs||(e.t!=='RR'&&e.hr!==undefined&&e.hr!=='')||(e.hq!==undefined&&e.hq!=='')||(G(e.t)&&(e.d!==T[e.t][1]||e.f!==T[e.t][2]));
 $('cal').onclick=ev=>{const b=ev.target.closest('[data-k]');if(b){sel=b.dataset.k;if(rapide&&pinceau)poser(pinceau);else rendu()}};
