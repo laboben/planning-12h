@@ -1,4 +1,4 @@
-const CACHE_NAME = 'planning-12h-v17-shell-v3.2';
+const CACHE_NAME = 'planning-12h-v17-shell-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-planning.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
