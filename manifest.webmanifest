@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Planning 12h",
+  "short_name": "Planning 12h",
+  "description": "Planning personnel des gardes, suivi annuel et compteurs horaires.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08182b",
+  "theme_color": "#08182b",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "./icon-planning.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
