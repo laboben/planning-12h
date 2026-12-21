@@ -1,6 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#08182b"/>
-  <rect x="42" y="42" width="428" height="428" rx="90" fill="#123d68" stroke="#20d3e2" stroke-width="12"/>
-  <path d="M132 150h248M132 225h248M132 300h248" stroke="#8ed6ff" stroke-width="22" stroke-linecap="round" opacity=".55"/>
-  <text x="256" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="150" font-weight="900" fill="#20d3e2">12h</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Planning 12h</title>
+  <desc id="desc">Icône bleu nuit avec calendrier, horloge et inscription 12h.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0878d8"/><stop offset=".48" stop-color="#063b80"/><stop offset="1" stop-color="#00143d"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dceaff"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#23e2ee"/><stop offset="1" stop-color="#00a9ef"/></linearGradient>
+    <linearGradient id="clock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4edff"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="5" y="5" width="502" height="502" rx="105" fill="url(#bg)" stroke="#1688ef" stroke-width="5"/>
+  <path d="M50 302 C18 385 97 439 210 421" fill="none" stroke="url(#cyan)" stroke-width="19" stroke-linecap="round"/>
+  <g transform="rotate(-4 205 218)" filter="url(#shadow)">
+    <rect x="75" y="83" width="306" height="274" rx="35" fill="url(#paper)"/>
+    <path d="M75 143 Q75 112 106 112 H350 Q381 112 381 143 V153 H75Z" fill="#f7faff"/>
+    <path d="M145 70 V111 M310 70 V111" stroke="#001c50" stroke-width="30" stroke-linecap="round"/>
+    <path d="M145 67 V105 M310 67 V105" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+    <rect x="96" y="166" width="263" height="8" rx="4" fill="#174d86" opacity=".9"/>
+    <g>
+      <rect x="100" y="192" width="49" height="49" rx="11" fill="#bfd0ea"/><rect x="162" y="192" width="49" height="49" rx="11" fill="#078af0"/>
+      <rect x="224" y="192" width="49" height="49" rx="11" fill="#c8d6ed"/><rect x="286" y="192" width="49" height="49" rx="11" fill="#c8d6ed"/>
+      <rect x="100" y="254" width="49" height="49" rx="11" fill="#04bea9"/><rect x="162" y="254" width="49" height="49" rx="11" fill="#c8d6ed"/>
+      <rect x="224" y="254" width="49" height="49" rx="11" fill="#c8d6ed"/><rect x="286" y="254" width="49" height="49" rx="11" fill="#c8d6ed"/>
+    </g>
+  </g>
+  <g filter="url(#shadow)">
+    <circle cx="359" cy="272" r="105" fill="#00245c" stroke="#0878c9" stroke-width="7"/>
+    <circle cx="359" cy="272" r="84" fill="url(#clock)"/>
+    <g stroke="#09285c" stroke-width="8" stroke-linecap="round">
+      <path d="M359 204 V216 M359 328 V340 M291 272 H303 M415 272 H427"/>
+    </g>
+    <path d="M359 272 L402 224 M359 272 L395 310" fill="none" stroke="#061f51" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="359" cy="272" r="9" fill="#061f51"/>
+  </g>
+  <text x="255" y="449" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="91" font-weight="800" font-style="italic" letter-spacing="-5">12h</text>
+  <path d="M160 468 Q256 446 355 466" fill="none" stroke="url(#cyan)" stroke-width="8" stroke-linecap="round"/>
 </svg>
