@@ -385,6 +385,91 @@ body.light-mode .mini-legend{color:#596d70}
   body.light-mode .bottom-nav button.active{border-radius:13px}
 }
 
+
+/* V43 — codes de postes plus lisibles sur le tableau de bord, en thème clair */
+body.light-mode .mini-cal button{
+  background:#fff!important;
+  color:#263b42!important;
+  border:1px solid #dce7e1!important;
+  box-shadow:0 2px 6px rgba(35,58,50,.045);
+}
+body.light-mode .mini-cal button span{
+  color:#263b42!important;
+  font-weight:800;
+  font-size:12px;
+}
+body.light-mode .mini-cal button em{
+  display:block;
+  min-height:20px;
+  padding:3px 2px!important;
+  border-radius:5px!important;
+  background:#edf3ef!important;
+  color:#243640!important;
+  border:1px solid #dce7e1!important;
+  border-bottom:3px solid var(--c,#8aa99c)!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  line-height:1.15;
+  letter-spacing:.015em;
+  text-align:center;
+}
+body.light-mode .mini-cal button:focus-visible{
+  outline:3px solid #4d8f81;
+  outline-offset:1px;
+}
+body.light-mode .mini-cal button[data-mini]:hover{
+  background:#f0f7f3!important;
+  border-color:#9bbdaf!important;
+}
+body.light-mode .dash-up{
+  padding:11px 0;
+  border-bottom-color:#e1e9e4;
+}
+body.light-mode .dash-up strong{
+  color:#263b42;
+  font-size:14px;
+  font-weight:800;
+}
+body.light-mode .dash-up small{
+  display:block;
+  color:#596d70!important;
+  font-size:12px;
+}
+body.light-mode .up-code{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:48px;
+  min-height:34px;
+  padding:6px 10px;
+  background:#edf4f0!important;
+  color:#203b3a!important;
+  border-top:1px solid #d5e4dc!important;
+  border-right:1px solid #d5e4dc!important;
+  border-bottom:1px solid #d5e4dc!important;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:900;
+  line-height:1.2;
+  letter-spacing:.015em;
+  box-shadow:0 2px 7px rgba(35,58,50,.05);
+}
+body.light-mode #dashNextCode{
+  color:#f0f7f4!important;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.025em;
+}
+body.light-mode #dashNext{
+  color:#fff!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.12);
+}
+@media(max-width:390px){
+  body.light-mode .mini-cal{gap:3px}
+  body.light-mode .mini-cal button em{font-size:9px!important;min-height:18px}
+  body.light-mode .up-code{min-width:44px;padding:5px 8px}
+}
+
 </style></head><body><main>
 <header class="app-header"><div class="header-actions"><button id="installApp" class="install-top">＋ Installer</button><button id="fbLoginTop" class="cloud-top">☁ Se connecter</button></div><div class="brand"><div class="brand-mark">12h</div><div class="brand-copy"><p class="eyebrow">CARNET PERSONNEL · FPH</p><h1>Planning 12h</h1><p class="subtitle">Planning, compte annuel et suivi des heures</p></div></div><div id="fbTopStatus" class="header-status" role="status">Planning sauvegardé localement</div></header>
 <nav class="tabs" id="tabs" role="tablist"><button role="tab" data-v="home" aria-selected="true">⌂ Accueil</button><button role="tab" data-v="plan">▦ Planning</button><button role="tab" data-v="oat">◷ Compte annuel</button><button role="tab" data-v="paie">€ Paie</button><button role="tab" data-v="reg">⚙ Paramètres</button></nav>
