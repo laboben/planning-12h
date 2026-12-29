@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-planning.svg" type="image/svg+xml"><title>Planning 12h – V117</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-planning.svg" type="image/svg+xml"><title>Planning 12h – V121</title>
 <style>
 :root{color-scheme:dark;--bg:#101522;--card:#1a2232;--card2:#202b3e;--ink:#e8edf7;--mut:#9aa8bf;--line:#303b50;--acc:#829cff;--on:#101827;--shadow:0 12px 32px #0004;--J:#ffe08a;--N:#6378c5;--CA:#a6e0bf;--RTT:#cbbaf5;--MA:#f3b2b2;--F:#a9d8f6;--GE:#f4c3df;--CSN:#ffc99f;--P:#ffebaf;--TR:#92dce3;--M:#ffe08a;--S:#f7b267;--H:#ffd66b;--W:#d9c9f5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#344b841e,transparent 36%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1320px;margin:auto;padding:16px clamp(10px,2.5vw,30px) 48px}
@@ -719,6 +719,101 @@ body.light-mode [data-o="week"] .cycle-row strong{color:#244b3a}
 .fb-conflict-panel[hidden]{display:none!important}.fb-conflict-panel p{margin:6px 0 10px;color:inherit;font-size:.9rem}.fb-conflict-panel small{display:block;margin-top:9px;opacity:.85}.fb-conflict-actions{display:flex;flex-wrap:wrap;gap:8px}.fb-conflict-actions button{flex:1 1 220px;min-height:42px;white-space:normal}
 body.light-mode .fb-conflict-panel{background:#fff8e8;color:#593b12;border-color:#d6a34a}
 @media(max-width:520px){.fb-conflict-panel{width:calc(100% - 20px);padding:12px}.fb-conflict-actions{flex-direction:column}.fb-conflict-actions button{width:100%;flex:auto}}
+</style>
+
+<style>
+/* V119 — tableaux du compte annuel : largeur complète, même sur mobile */
+section[data-o="oat"] > div[style*="overflow-x:auto"] {
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+section[data-o="oat"] table#rep,
+section[data-o="oat"] table#mens {
+  display:table;
+  width:100%;
+  max-width:none;
+  min-width:100%;
+  table-layout:auto;
+}
+@media(max-width:650px){
+  section[data-o="oat"] table#rep,
+  section[data-o="oat"] table#mens {
+    display:table;
+    width:100%;
+    min-width:100%;
+    font-size:.78rem;
+  }
+  section[data-o="oat"] #rep th,
+  section[data-o="oat"] #rep td,
+  section[data-o="oat"] #mens th,
+  section[data-o="oat"] #mens td {
+    padding:8px 6px;
+  }
+}
+</style>
+
+
+<style>
+/* V120 — harmonisation de largeur pour tous les tableaux de l’application */
+main section table,
+main section table#rep,
+main section table#mens {
+  width:100% !important;
+  min-width:100% !important;
+  max-width:none !important;
+}
+main section div[style*="overflow-x:auto"],
+main section #annualStatsTable {
+  display:block;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0;
+  box-sizing:border-box;
+}
+main section #annualStatsTable table {
+  width:100% !important;
+  min-width:100% !important;
+}
+@media(max-width:650px){
+  main section table {
+    display:block;
+    width:100% !important;
+    min-width:100% !important;
+    max-width:none !important;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+}
+</style>
+
+<style>
+/* V121 — tableau Activité mensuelle : pleine largeur du panneau */
+#annualStatsTable{
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+}
+#annualStatsTable table{
+  display:table !important;
+  table-layout:fixed !important;
+  width:100% !important;
+  min-width:100% !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+#annualStatsTable th,
+#annualStatsTable td{
+  box-sizing:border-box !important;
+  overflow-wrap:anywhere;
+}
+#annualStatsTable th:first-child,
+#annualStatsTable td:first-child{width:28%}
 </style>
 </head><body><main>
 <header class="app-header"><div class="header-actions"><button id="installApp" class="install-top">＋ Installer</button><button id="fbLoginTop" class="cloud-top">☁ Se connecter</button></div><div class="brand"><div class="brand-mark">12h</div><div class="brand-copy"><p class="eyebrow">CARNET PERSONNEL · FPH</p><h1>Planning 12h</h1><p class="subtitle">Planning, compte annuel et suivi des heures</p></div></div><div id="fbTopStatus" class="header-status" role="status">Planning sauvegardé localement</div></header>
