@@ -290,3 +290,38 @@ body.light-mode input::placeholder,body.light-mode textarea::placeholder{color:#
   [data-o="week"] #weekSummaryNow,
   [data-o="week"] #weekSummaryNext{padding-inline:3px;font-size:10px}
 }
+
+
+/* v35 — actions de sauvegarde côte à côte dans l'état des sauvegardes */
+.backup-status-card{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:10px;
+}
+.backup-status-card>h3{
+  grid-column:1/-1;
+  margin-bottom:0;
+}
+.backup-status-card #dashCloud{display:contents}
+.backup-status-card #dashCloud>p,
+.backup-status-card #dashCloud>.v35-metric{
+  grid-column:1/-1;
+}
+.backup-status-card #dashCloud>button,
+.backup-status-card>button{
+  width:100%;
+  min-width:0;
+  min-height:46px;
+  margin:0;
+  padding:9px 8px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.25;
+  font-size:clamp(10px,2.7vw,13px);
+}
+@media(max-width:380px){
+  .backup-status-card{column-gap:6px}
+  .backup-status-card #dashCloud>button,
+  .backup-status-card>button{padding-inline:4px;font-size:10px}
+}
