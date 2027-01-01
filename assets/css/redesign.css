@@ -999,3 +999,25 @@ body.light-mode [data-o="plan"]>.nav,body.light-mode [data-o="oat"]>.nav,body.li
  [data-o="plan"] .types button{font-size:11px}
  [data-o="reg"] .settings-actions button{flex-basis:100%}
 }
+
+
+/* v48 — palette de couleurs personnalisable dans Apparence et confort */
+body{--theme-accent:#78978B;--theme-accent-soft:color-mix(in srgb,var(--theme-accent) 16%,transparent)}
+.theme-palette-block{margin:18px 0 12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}
+.theme-palette-heading{display:grid;gap:3px;margin-bottom:12px}.theme-palette-heading b{color:var(--ink);font-size:14px}.theme-palette-heading span{color:var(--mut);font-size:12px}
+.theme-palette-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.theme-palette-grid button{display:flex;align-items:center;gap:8px;min-width:0;min-height:43px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:11px;text-align:left;white-space:normal}
+.theme-palette-grid button>span{display:block;flex:0 0 17px;width:17px;height:17px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.theme-palette-grid button.selected{border:2px solid var(--theme-accent);background:var(--theme-accent-soft);font-weight:800}
+.theme-palette-grid button.selected>span{box-shadow:0 0 0 3px color-mix(in srgb,var(--theme-accent) 22%,transparent)}
+.theme-palette-reset{margin-top:10px;min-height:37px;padding:7px 11px;font-size:11px;background:transparent!important;border-color:var(--line)!important;color:var(--mut)!important}
+body:not(.light-mode) .tabs button[aria-selected=true],body:not(.light-mode) .bottom-nav button.active{background:var(--theme-accent-soft);color:var(--ink);border-color:color-mix(in srgb,var(--theme-accent) 55%,transparent)}
+body:not(.light-mode) button.primary,body:not(.light-mode) #ccadd,body:not(.light-mode) #exp,body:not(.light-mode) #imp,body:not(.light-mode) #eva,body:not(.light-mode) .primary-action{background:var(--theme-accent);border-color:var(--theme-accent);color:#fff}
+body:not(.light-mode) button.primary:hover,body:not(.light-mode) .primary-action:hover{filter:brightness(1.09)}
+body:not(.light-mode) button:focus-visible,body:not(.light-mode) input:focus-visible,body:not(.light-mode) select:focus-visible,body:not(.light-mode) textarea:focus-visible{outline-color:color-mix(in srgb,var(--theme-accent) 45%,transparent)}
+body:not(.light-mode) .grid .d.sel{border-color:var(--theme-accent);background:var(--theme-accent-soft)}
+body.light-mode .tabs button[aria-selected=true],body.light-mode .bottom-nav button.active{background:color-mix(in srgb,var(--theme-accent) 14%,white);color:color-mix(in srgb,var(--theme-accent) 75%,#17333a);border-color:color-mix(in srgb,var(--theme-accent) 35%,white)}
+body.light-mode button.primary,body.light-mode .primary-action,body.light-mode #ccadd,body.light-mode #exp,body.light-mode #imp,body.light-mode #eva{background:var(--theme-accent);border-color:var(--theme-accent);color:#fff}
+body.light-mode .grid .d.sel{background:color-mix(in srgb,var(--theme-accent) 13%,white);border-color:var(--theme-accent)}
+body.light-mode button:focus-visible,body.light-mode input:focus-visible,body.light-mode select:focus-visible,body.light-mode textarea:focus-visible{outline-color:color-mix(in srgb,var(--theme-accent) 45%,transparent)}
+@media(max-width:520px){.theme-palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-palette-grid button{font-size:11px;padding:7px}}
