@@ -474,3 +474,24 @@ body.light-mode input::placeholder,body.light-mode textarea::placeholder{color:#
  [data-o="reg"] #dashboardPreferences .settings-content,
  [data-o="reg"] .backup-center-fold .settings-content{padding:0 9px 10px}
 }
+
+
+/* V41 — confort tactile et lisibilité des commandes sur téléphone */
+@media(max-width:650px){
+  /* Des zones d’action plus faciles à toucher, sans agrandir les cartes. */
+  button{min-height:44px}
+  input:not([type="checkbox"]):not([type="radio"]),select{min-height:44px}
+  textarea{min-height:96px}
+  .tabs button{min-height:46px;padding:7px 3px;font-size:clamp(10.5px,2.8vw,12px);line-height:1.2;white-space:normal}
+  /* Les commandes longues peuvent revenir à la ligne au lieu de déborder. */
+  .card-head{min-width:0}
+  .card-head button,.settings-actions button,.guide-actions button{white-space:normal;overflow-wrap:anywhere}
+  .batch-actions button{min-width:0;white-space:normal;line-height:1.2}
+  /* Évite que les contenus textuels longs élargissent les cartes. */
+  .card,.advanced-panel,.settings-content,.sub-content{min-width:0;overflow-wrap:anywhere}
+  .cycle-row,.dash-up,.exchange-log-item{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .tabs{gap:2px;padding:3px}
+  .tabs button{font-size:10px;padding-inline:1px}
+}
