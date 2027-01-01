@@ -73,10 +73,9 @@
       const monthCount=(end.getFullYear()-start.getFullYear())*12+end.getMonth()-start.getMonth()+1;
       const data={posts:0,nights:0,saturday:0,sunday:0,holiday:0,absence:0,hours:0,hoursToRecover:0,hoursRecovered:0,codes:{},leave:{CA:0,RTT:0,RC:0,RP:0,RH:0,RR:0,FE:0},recorded:0};
       const days=Math.round((end-start)/86400000)+1;
-      for(let n=0;n<days;n++){
-        const d=new Date(start);d.setDate(start.getDate()+n);
-        const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-        const entry=S.j[key];if(!entry||!entry.t)continue;
+      for(const [key,entry] of Object.entries(S.j)){
+        if(key<from||key>to||!entry||!entry.t)continue;
+        const d=new Date(key+'T12:00:00');
         data.recorded++;
         const code=entry.t,category=CMP?.[code]||'';
         const daily=totaux(key);
@@ -88,17 +87,17 @@
           if(d.getDay()===0)data.sunday++;
         }else{
           data.absence++;
-          if(data.leave[category]!==undefined)data.leave[category]++;
-          if(data.leave[code]!==undefined)data.leave[code]++;
+          const leaveKey=data.leave[category]!==undefined?category:(data.leave[code]!==undefined?code:null);
+          if(leaveKey)data.leave[leaveKey]++;
         }
-        if(code==='RR')data.leave.RR++;
-        if(code==='FE')data.leave.FE++;
+        if(code==='RR'&&category!=='RR')data.leave.RR++;
+        if(code==='FE'&&category!=='FE')data.leave.FE++;
       }
       const fmtHours=v=>fmt(v)+' h';
       const metric=(label,value,suffix='')=>'<div class="annual-period-metric"><span>'+label+'</span><strong>'+fmt(value)+suffix+'</strong></div>';
       const metrics=[
         metric('Gardes travaillées',data.posts),
-        metric('Heures OAT',fmt(data.hours)),
+        metric('Heures OAT',data.hours,' h'),
         metric('Nuits',data.nights),
         metric('Samedis travaillés',data.saturday),
         metric('Dimanches travaillés',data.sunday),
