@@ -600,3 +600,136 @@ body.light-mode #calendarExportPanel #exportIcs:hover{
   color:#fff!important;
   border-color:#386c66!important;
 }
+
+
+/* v45 — accueil mobile : rythme, alignements et cartes homogènes */
+@media(max-width:750px){
+  #home{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  #home>.first-run-guide,
+  #home>.dash-welcome,
+  #home>.home-dashboard-sections{
+    width:100%;
+    margin:0!important;
+    box-sizing:border-box;
+  }
+  #home .home-dashboard-sections{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  #home .home-dashboard-sections>.stats,
+  #home .home-dashboard-sections>.dash-bottom,
+  #home .home-dashboard-sections>.dash-layout,
+  #home .home-dashboard-sections>.card,
+  #home .home-dashboard-sections>.v48-forecast,
+  #home .home-dashboard-sections>.advanced-dash{
+    width:100%;
+    min-width:0;
+    margin:0!important;
+    box-sizing:border-box;
+  }
+  #home .dash-bottom,
+  #home .dash-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+  #home .card,
+  #home .advanced-panel,
+  #home .stat{
+    min-width:0;
+    box-sizing:border-box;
+  }
+  #home .card-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+  }
+  #home .card-head>div{flex:1;min-width:0}
+  #home .card-head h3,
+  #home .advanced-panel h4,
+  #home .card>h3{
+    margin-top:0;
+    margin-bottom:6px;
+    line-height:1.3;
+  }
+  #home .card-head .muted,
+  #home .advanced-panel>.muted{
+    margin-top:0;
+    margin-bottom:10px;
+    line-height:1.45;
+  }
+  #home .card-head>button{
+    flex:0 1 auto;
+    max-width:48%;
+    min-width:0;
+    white-space:normal;
+    line-height:1.25;
+  }
+  #home .advanced-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:11px;
+  }
+  #home .advanced-panel{
+    padding:13px;
+    border-radius:13px;
+  }
+  #home .advanced-panel .row{
+    display:flex;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:9px;
+  }
+  #home .advanced-panel .row>label{
+    flex:1 1 130px;
+    min-width:0;
+  }
+  #home .advanced-panel .row>button{
+    flex:1 1 100%;
+    width:100%;
+    min-width:0;
+    min-height:44px;
+    margin:0;
+  }
+  #home #runLeaveSim{
+    display:block;
+    width:100%;
+    margin:10px 0 0;
+  }
+  #home .dash-quick{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+  }
+  #home .dash-quick>span{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  #home .dash-quick strong,
+  #home .dash-quick em{
+    overflow-wrap:anywhere;
+  }
+  #home .v48-forecast-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:8px;
+  }
+  #home .v48-forecast-grid>div{
+    min-width:0;
+    padding:11px;
+  }
+  #home .dashboard-custom{margin-top:12px}
+}
+@media(max-width:390px){
+  #home .dash-quick{grid-template-columns:minmax(0,1fr)}
+  #home .dash-quick>span{min-height:0}
+  #home .card-head{flex-wrap:wrap}
+  #home .card-head>button{max-width:100%;width:100%}
+  #home .advanced-panel .row>label{flex-basis:100%}
+}
