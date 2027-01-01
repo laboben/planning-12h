@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-planning.svg" type="image/svg+xml"><title>Planning 12h – V121</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-planning.svg" type="image/svg+xml"><title>Planning 12h – V122</title>
 <style>
 :root{color-scheme:dark;--bg:#101522;--card:#1a2232;--card2:#202b3e;--ink:#e8edf7;--mut:#9aa8bf;--line:#303b50;--acc:#829cff;--on:#101827;--shadow:0 12px 32px #0004;--J:#ffe08a;--N:#6378c5;--CA:#a6e0bf;--RTT:#cbbaf5;--MA:#f3b2b2;--F:#a9d8f6;--GE:#f4c3df;--CSN:#ffc99f;--P:#ffebaf;--TR:#92dce3;--M:#ffe08a;--S:#f7b267;--H:#ffd66b;--W:#d9c9f5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#344b841e,transparent 36%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1320px;margin:auto;padding:16px clamp(10px,2.5vw,30px) 48px}
@@ -1170,6 +1170,67 @@ body>p:last-child{border-top:1px solid var(--line);padding-top:10px;margin-top:2
 }
 </style></head><body><button onclick="window.print()">Imprimer / Enregistrer en PDF</button><h1>Planning 12h — ${label}</h1><p>Rapport généré le ${new Date().toLocaleDateString('fr-FR')} · Synthèse indicative basée sur les saisies de l’application.</p><div class="summary"><div>Postes travaillés<b>${work.length}</b></div><div>Nuits<b>${nights}</b></div><div>Postes en week-end<b>${weekends}</b></div><div>Repos / absences saisis<b>${abs}</b></div><div>Heures OAT comptées<b>${fmt(sum.r)} h</b></div><div>Heures supplémentaires payées<b>${fmt(sum.sup)} h</b></div><div>HS acquises à récupérer<b>${fmt(sum.hra)} h</b></div><div>HS récupérées<b>${fmt(sum.hrr)} h</b></div></div><h2>Calendrier mensuel</h2>${calendar}<p style="margin-top:20px">Document personnel de suivi. Les calculs sont indicatifs et ne constituent pas un document officiel RH ou un bulletin de paie.</p>
 
+
+<style id="v122-correction-theme-clair-parametres">
+/* V122 — fonds clairs pour l’historique et les paramètres, uniquement en thème clair */
+body.light-mode .settings-group,
+body.light-mode .settings-subgroup{
+  background:#ffffff !important;
+  color:#263b42 !important;
+  border-color:#dfe9e3 !important;
+  box-shadow:0 5px 18px rgba(38,68,57,.055) !important;
+}
+body.light-mode .settings-group > summary,
+body.light-mode .settings-subgroup > summary{
+  background:#f7faf8 !important;
+  color:#263b42 !important;
+}
+body.light-mode .settings-group[open] > summary,
+body.light-mode .settings-subgroup[open] > summary{
+  background:#edf5f1 !important;
+}
+body.light-mode .settings-content,
+body.light-mode .sub-content{
+  background:#ffffff !important;
+  color:#263b42 !important;
+  border-color:#e1e9e4 !important;
+}
+body.light-mode .settings-content :where(p,h3,strong,b),
+body.light-mode .sub-content :where(p,h3,strong,b){
+  color:#263b42;
+}
+body.light-mode .settings-content .muted,
+body.light-mode .sub-content .muted,
+body.light-mode .settings-group summary small,
+body.light-mode .settings-subgroup summary small{
+  color:#596d70 !important;
+}
+body.light-mode #historyLog .cycle-row,
+body.light-mode .settings-content .cycle-row,
+body.light-mode .sub-content .cycle-row,
+body.light-mode .legal-item,
+body.light-mode #opts label,
+body.light-mode #pp label{
+  background:#f7faf8 !important;
+  color:#263b42 !important;
+  border-color:#dfe9e3 !important;
+  box-shadow:none !important;
+}
+body.light-mode #historyLog .cycle-row span,
+body.light-mode #historyLog .cycle-row small{
+  color:#263b42 !important;
+}
+body.light-mode #opts label,
+body.light-mode #pp label{
+  border-radius:13px;
+}
+body.light-mode #cible dt,
+body.light-mode #cible dd{
+  background:#f7faf8 !important;
+  color:#263b42 !important;
+  border-color:#e1e9e4 !important;
+}
+</style>
 </body></html>`);w.document.close()};
 $('exportReport').onclick=()=>{const y=+$('exportYear').value||vue.getFullYear(),sum=totaux(y+'-'),g=regles(y),items=Object.entries(S.j).filter(([k])=>k.startsWith(y+'-')).sort(([a],[b])=>a.localeCompare(b)),trs=items.map(([k,e])=>{const c=calc(e,k);return `<tr><td>${k}</td><td>${e.t||''}</td><td>${T[e.t]?.[0]||''}</td><td>${e.d||''}</td><td>${e.f||''}</td><td>${fmt(Math.max(0,c[0]-(+e.hs||0)-hrOf(e)))}</td><td>${esc(e.n||'')}</td></tr>`}).join('');const w=window.open('','_blank');if(!w){$('msg').textContent='Autorise les fenêtres pop-up pour générer le rapport.';return}w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Bilan Planning 12h ${y}</title><style>
 :root{color-scheme:light;--ink:#17263d;--muted:#64748b;--brand:#244b83;--accent:#22a6b8;--line:#dbe3ec;--soft:#f3f6fa;--paper:#fff}
