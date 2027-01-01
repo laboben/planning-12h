@@ -40,7 +40,7 @@
         const rows=[['Année',y],['Mois','Postes travaillés','Nuits','Postes en week-end','Absences / repos saisis','Heures OAT']];
         for(const x of monthly)rows.push([x.monthLabel,x.posts,x.nights,x.weekend,x.absence,String(x.hours).replace('.',',')]);
         rows.push(['TOTAL',work.length,nights,weekend,totalAbsence,String(hours).replace('.',',')]);
-        const csv='\\ufeff'+rows.map(row=>row.map(csvCell).join(';')).join('\\r\\n');
+        const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');
         const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
         a.href=url;a.download='planning12-synthese-mensuelle-'+y+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       };
