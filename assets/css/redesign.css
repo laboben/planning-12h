@@ -1143,3 +1143,14 @@ body.light-mode .annual-compare-metric,body.light-mode .annual-compare-code-list
 .annual-period-note{margin:12px 0 0;color:var(--mut);font-size:10px;line-height:1.5}
 body.light-mode .annual-period-metric,body.light-mode .annual-period-list>div,body.light-mode .annual-period-hours{background:#f7f9fa;border-color:#dce5e9}
 @media(max-width:600px){.annual-period-card{padding:13px}.annual-period-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.annual-period-metric{padding:9px}.annual-period-metric strong{font-size:19px}.annual-period-list{grid-template-columns:1fr}.annual-period-selectors{gap:8px}}
+
+
+/* v127 — sections du comparateur repliées par défaut */
+.annual-compare-disclosure{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card2);overflow:hidden}
+.annual-compare-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:11px 13px;color:var(--ink);font-size:13px;font-weight:800;cursor:pointer;list-style:none}
+.annual-compare-disclosure>summary::-webkit-details-marker{display:none}
+.annual-compare-disclosure>summary::after{content:'＋';color:var(--mut);font-size:17px;font-weight:600}
+.annual-compare-disclosure[open]>summary::after{content:'−'}
+.annual-compare-disclosure[open]>summary{border-bottom:1px solid var(--line)}
+.annual-compare-disclosure>.annual-compare-code-list,.annual-compare-disclosure>.annual-compare-leave-list{padding:10px}
+body.light-mode .annual-compare-disclosure{background:#f7f9fa;border-color:#dce5e9}
