@@ -19,11 +19,11 @@
         const ns=ws.filter(([k,e])=>e.t==='N').length;
         const weekendCount=ws.filter(([k])=>[0,6].includes(new Date(k+'T12:00').getDay())).length;
         const hrs=totaux(pref).r;
-        monthly.push({month:new Date(y,m,1).toLocaleDateString('fr-FR',{month:'short'}),posts:ws.length,nights:ns,weekend:weekendCount,hours:hrs});
+        monthly.push({month:new Date(y,m,1).toLocaleDateString('fr-FR',{month:'short'}),monthLabel:new Date(y,m,1).toLocaleDateString('fr-FR',{month:'long'}),posts:ws.length,nights:ns,weekend:weekendCount,absence:es.filter(([k,e])=>!G(e.t)).length,hours:hrs});
       }
       const max=Math.max(1,...monthly.map(x=>x.posts));
       $('annualStatsChart').innerHTML=monthly.map(x=>`<div class="dash-bar" title="${x.month} : ${x.posts} postes, ${x.nights} nuits, ${fmt(x.hours)} h"><i style="height:${Math.max(4,x.posts/max*100)}px;background:var(--acc)"></i><span>${x.month}</span><small>${x.posts}</small></div>`).join('');
-      $('annualStatsTable').innerHTML='<table><tr><th>Mois</th><th>Postes</th><th>Nuits</th><th>Week-end</th><th>Heures OAT</th></tr>'+monthly.map(x=>`<tr><td>${x.month}</td><td>${x.posts}</td><td>${x.nights}</td><td>${x.weekend}</td><td>${fmt(x.hours)}</td></tr>`).join('')+'</table>';
+      $('annualStatsTable').innerHTML='<table><tr><th>Mois</th><th>Postes</th><th>Nuits</th><th>Week-end</th><th>Absences / repos</th><th>Heures OAT</th></tr>'+monthly.map(x=>`<tr><td>${x.month}</td><td>${x.posts}</td><td>${x.nights}</td><td>${x.weekend}</td><td>${x.absence}</td><td>${fmt(x.hours)}</td></tr>`).join('')+'</table>';
       const activeMonths=monthly.filter(x=>x.posts>0);
       const peak=monthly.reduce((a,b)=>b.posts>a.posts?b:a,monthly[0]);
       const avg=activeMonths.length?hours/activeMonths.length:0;
@@ -35,9 +35,14 @@
       const codeMax=Math.max(1,...ranked.map(x=>x[1]));
       $('annualStatsCodes').innerHTML=ranked.length?ranked.map(([code,count])=>`<div class="dash-bar" title="${code} : ${count} poste(s)"><i style="height:${Math.max(4,count/codeMax*72)}px;background:var(--acc)"></i><span>${code}</span><small>${count}</small></div>`).join(''):'<p class="muted">Aucun poste enregistré pour cette année.</p>';
       $('exportStats').onclick=()=>{
-        const csv=['Mois;Postes;Nuits;Week-end;Heures OAT',...monthly.map(x=>`${x.month};${x.posts};${x.nights};${x.weekend};${String(x.hours).replace('.',',')}`),`Total;${work.length};${nights};${weekend};${String(hours).replace('.',',')}`].join('\\n');
-        const blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-        a.href=url;a.download='planning12-statistiques-'+y+'.csv';a.click();URL.revokeObjectURL(url);
+        const csvCell=value=>'"'+String(value??'').replace(/"/g,'""')+'"';
+        const totalAbsence=monthly.reduce((n,x)=>n+x.absence,0);
+        const rows=[['Année',y],['Mois','Postes travaillés','Nuits','Postes en week-end','Absences / repos saisis','Heures OAT']];
+        for(const x of monthly)rows.push([x.monthLabel,x.posts,x.nights,x.weekend,x.absence,String(x.hours).replace('.',',')]);
+        rows.push(['TOTAL',work.length,nights,weekend,totalAbsence,String(hours).replace('.',',')]);
+        const csv='\\ufeff'+rows.map(row=>row.map(csvCell).join(';')).join('\\r\\n');
+        const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+        a.href=url;a.download='planning12-synthese-mensuelle-'+y+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       };
     }
     return {renderAnnualStats};
