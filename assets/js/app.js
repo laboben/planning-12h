@@ -507,7 +507,13 @@ async function refreshBackupHealth(){
  let rows=[];try{rows=await autoBackupReadAll()}catch(e){}
  const localMs=Date.parse(local||'')||0,cloudMs=Date.parse(cloud||'')||0;
  const age=local?Math.max(0,Math.floor((Date.now()-localMs)/86400000)):null,auto=rows[0]?.stamp,autoBehind=!!(local&&auto&&new Date(auto).getTime()<localMs-60000),manualBehind=!!(local&&manual&&new Date(manual).getTime()<localMs-60000);
- const lines=['<strong>État de protection des données</strong>','Dernière modification enregistrée : '+(local?new Date(local).toLocaleString('fr-FR'):'non détectée'),'Copie automatique indépendante : '+(auto?new Date(auto).toLocaleString('fr-FR'):'aucune disponible')+(autoBehind?' · antérieure aux dernières modifications':''),'Synchronisation cloud : '+(cloud?new Date(cloud).toLocaleString('fr-FR'):'aucune synchronisation confirmée'),'Export JSON externe : '+(manual?new Date(manual).toLocaleString('fr-FR')+(manualBehind?' · à actualiser':''):'jamais enregistré')];
+ const backupCards=[
+  {label:'Dernière modification',value:local?new Date(local).toLocaleString('fr-FR'):'Non détectée',state:'neutral'},
+  {label:'Copie automatique locale',value:auto?new Date(auto).toLocaleString('fr-FR'):'Aucune disponible',state:autoBehind?'warning':auto?'good':'warning',note:autoBehind?'À actualiser':'Copie indépendante'},
+  {label:'Synchronisation cloud',value:cloud?new Date(cloud).toLocaleString('fr-FR'):'Aucune synchronisation confirmée',state:fbCloudConflict?'danger':cloudPending?'warning':fbReady&&fbSyncReady?'good':'neutral',note:fbCloudConflict?'Conflit':cloudPending?'En attente':fbReady&&fbSyncReady?'À jour':'Non vérifiée'},
+  {label:'Export JSON externe',value:manual?new Date(manual).toLocaleString('fr-FR'):'Jamais enregistré',state:manualBehind?'warning':manual?'good':'neutral',note:manualBehind?'À actualiser':manual?'Copie disponible':'À créer'}
+ ];
+ const backupCardsHtml='<strong class="backup-health-title">État de protection des données</strong><div class="backup-health-grid">'+backupCards.map(item=>'<div class="backup-health-item" data-state="'+item.state+'"><span class="backup-health-label">'+item.label+'</span><strong>'+item.value+'</strong>'+(item.note?'<small>'+item.note+'</small>':'')+'</div>').join('')+'</div>';
  let warning=age===null?'Aucune date de sauvegarde locale détectée.':!rows.length?'⚠ Aucune copie automatique indépendante détectée sur cet appareil.':autoBehind?'⚠ La copie automatique semble antérieure aux dernières modifications : actualise-la ou télécharge un export JSON.':manualBehind?'⚠ L’export JSON externe est plus ancien que le planning actuel : crée une nouvelle copie.':age>=7?'ℹ Aucune modification locale depuis '+age+' jour(s). Vérifie que tes copies restent accessibles.':!navigator.onLine?'⚠ Hors ligne : les données restent sur cet appareil, la synchronisation cloud attend le retour du réseau.':'Protection locale active. Pense à conserver aussi un export JSON hors de l’appareil.';
  const cloudPending=!!(fbDirty||(localMs&&localMs>cloudMs+1000));
  let cloudAlert='';
@@ -533,7 +539,7 @@ async function refreshBackupHealth(){
   syncEl.dataset.syncState=syncState;
   syncEl.dataset.syncLabel=syncLabel;
  }
- el.innerHTML=lines.join('<br>')+cloudAlert+'<p class="rhythm-note">'+warning+'</p>';
+ el.innerHTML=backupCardsHtml+cloudAlert+'<p class="rhythm-note">'+warning+'</p>';
 }
 function enhancedDashboard(y){oldDashboard(y);refreshAdvancedDashboard();refreshNetworkBadge();applyDashboardPrefs();refreshRhythmInsights();refreshFatigueAlerts(y);refreshAnnualOverview(y);decorateMiniCalendar();refreshPayComparison();refreshBackupHealth()}
 dashboard=enhancedDashboard;
