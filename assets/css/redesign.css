@@ -394,8 +394,6 @@ body.light-mode input::placeholder,body.light-mode textarea::placeholder{color:#
 
 /* v38 — personnalisation du tableau de bord depuis les paramètres */
 .home-dashboard-sections{display:contents}
-.dashboard-preferences-group{margin:12px 0}
-.dashboard-preferences-group>summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .dashboard-preference-list{display:grid;gap:8px;margin:4px 0 12px}
 .dashboard-preference-row{
  display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;
@@ -455,4 +453,24 @@ body.light-mode input::placeholder,body.light-mode textarea::placeholder{color:#
 @media(max-width:380px){
  [data-o="reg"] .settings-group>summary b{font-size:12px}
  [data-o="reg"] .settings-group>summary small{font-size:9px}
+}
+
+
+/* v40 — même structure d'en-tête et de contenu pour toutes les rubriques Paramètres */
+[data-o="reg"] #dashboardPreferences,
+[data-o="reg"] .backup-center-fold{margin:9px 0}
+[data-o="reg"] #dashboardPreferences>summary,
+[data-o="reg"] .backup-center-fold>summary{justify-content:flex-start}
+[data-o="reg"] #dashboardPreferences .settings-content,
+[data-o="reg"] .backup-center-fold .settings-content{padding:0 12px 12px}
+[data-o="reg"] .backup-center{padding:0;background:transparent;border:0;border-radius:0}
+[data-o="reg"] .backup-center .card-head{display:block;margin:0 0 10px}
+[data-o="reg"] .backup-center .card-head h3{display:none}
+[data-o="reg"] .backup-center .card-head p{margin:0}
+[data-o="reg"] .backup-center .card-head .tag{display:inline-flex;margin-top:7px}
+@media(max-width:650px){
+ [data-o="reg"] #dashboardPreferences,
+ [data-o="reg"] .backup-center-fold{margin:7px 0}
+ [data-o="reg"] #dashboardPreferences .settings-content,
+ [data-o="reg"] .backup-center-fold .settings-content{padding:0 9px 10px}
 }
