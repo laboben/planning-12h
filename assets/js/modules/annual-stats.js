@@ -24,13 +24,14 @@
         const ws=es.filter(([k,e])=>G(e.t));
         const ns=ws.filter(([k,e])=>e.t==='N').length;
         const weekendCount=ws.filter(([k])=>[0,6].includes(new Date(k+'T12:00').getDay())).length;
-        const hrs=totaux(pref).r;
-        monthly.push({month:new Date(y,m,1).toLocaleDateString('fr-FR',{month:'short'}),monthLabel:new Date(y,m,1).toLocaleDateString('fr-FR',{month:'long'}),posts:ws.length,nights:ns,weekend:weekendCount,absence:es.filter(([k,e])=>!G(e.t)).length,hours:hrs});
+        const monthTotals=totaux(pref);
+        const hrs=monthTotals.r;
+        monthly.push({month:new Date(y,m,1).toLocaleDateString('fr-FR',{month:'short'}),monthLabel:new Date(y,m,1).toLocaleDateString('fr-FR',{month:'long'}),posts:ws.length,nights:ns,weekend:weekendCount,absence:es.filter(([k,e])=>!G(e.t)).length,hours:hrs,sup:monthTotals.sup,hra:monthTotals.hra,hrr:monthTotals.hrr});
       }
       const max=Math.max(1,...monthly.map(x=>x.posts));
       $('annualStatsChart').innerHTML=monthly.map(x=>`<div class="dash-bar" title="${x.month} : ${x.posts} postes, ${x.nights} nuits, ${fmt(x.hours)} h"><i style="height:${Math.max(4,x.posts/max*100)}px;background:var(--acc)"></i><span>${x.month}</span><small>${x.posts}</small></div>`).join('');
-      const annualTable='<table><tr><th>Mois</th><th>Postes</th><th>Nuits</th><th>Week-end</th><th>Absences / repos</th><th>Heures OAT</th></tr>'+monthly.map(x=>`<tr><td>${x.month}</td><td>${x.posts}</td><td>${x.nights}</td><td>${x.weekend}</td><td>${x.absence}</td><td>${fmt(x.hours)}</td></tr>`).join('')+'</table>';
-      const annualMobile='<div class="annual-stats-mobile">'+monthly.map(x=>`<article class="annual-stats-month"><h4>${x.monthLabel}</h4><div class="annual-stats-values"><div><small>Postes</small><strong>${x.posts}</strong></div><div><small>Nuits</small><strong>${x.nights}</strong></div><div><small>Week-end</small><strong>${x.weekend}</strong></div><div><small>Absences / repos</small><strong>${x.absence}</strong></div><div><small>Heures OAT</small><strong>${fmt(x.hours)} h</strong></div></div></article>`).join('')+'</div>';
+      const annualTable='<table><tr><th>Mois</th><th>Postes</th><th>Nuits</th><th>Week-end</th><th>Absences / repos</th><th>Heures OAT</th><th>Heures sup. payées</th><th>Heures à récupérer</th><th>Heures récupérées</th></tr>'+monthly.map(x=>`<tr><td>${x.month}</td><td>${x.posts}</td><td>${x.nights}</td><td>${x.weekend}</td><td>${x.absence}</td><td>${fmt(x.hours)}</td><td>${fmt(x.sup)}</td><td>${fmt(x.hra)}</td><td>${fmt(x.hrr)}</td></tr>`).join('')+'</table>';
+      const annualMobile='<div class="annual-stats-mobile">'+monthly.map(x=>`<article class="annual-stats-month"><h4>${x.monthLabel}</h4><div class="annual-stats-values"><div><small>Postes</small><strong>${x.posts}</strong></div><div><small>Nuits</small><strong>${x.nights}</strong></div><div><small>Week-end</small><strong>${x.weekend}</strong></div><div><small>Absences / repos</small><strong>${x.absence}</strong></div><div><small>Heures OAT</small><strong>${fmt(x.hours)} h</strong></div><div><small>Heures sup. payées</small><strong>${fmt(x.sup)} h</strong></div><div><small>Heures à récupérer</small><strong>${fmt(x.hra)} h</strong></div><div><small>Heures récupérées</small><strong>${fmt(x.hrr)} h</strong></div></div></article>`).join('')+'</div>';
       $('annualStatsTable').innerHTML=annualTable+annualMobile;
       const activeMonths=monthly.filter(x=>x.posts>0);
       const peak=monthly.reduce((a,b)=>b.posts>a.posts?b:a,monthly[0]);
