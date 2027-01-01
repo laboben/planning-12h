@@ -53,7 +53,7 @@
       $('annualCompareResult').innerHTML='<div class="annual-compare-years"><b>'+x.year+'</b><span>comparé à</span><b>'+z.year+'</b></div><div class="annual-compare-grid">'+metrics+'</div>'+codes+leaves+'<p class="annual-compare-note">Les heures OAT et les compteurs sont calculés à partir des journées enregistrées. Les congés et repos affichent les droits calculés lorsqu’ils sont disponibles et les jours saisis.</p>';
     }
     function initYearComparator(y){
-      const years=[...new Set([Number(y),...Object.keys(S.j).map(k=>Number(k.slice(0,4))).filter(Number.isFinite)])].sort((a,b)=>b-a);
+      const years=[...new Set([Number(y),Number(y)-1,...Object.keys(S.j).map(k=>Number(k.slice(0,4))).filter(Number.isFinite)])].sort((a,b)=>b-a);
       const sa=$('compareYearA'),sb=$('compareYearB');if(!sa||!sb)return;
       const previousA=Number(sa.value)||Number(y),previousB=Number(sb.value)||years.find(v=>v<Number(y))||Number(y)-1;
       const options=years.map(v=>'<option value="'+v+'">'+v+'</option>').join('');
