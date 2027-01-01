@@ -1,7 +1,7 @@
 /* Planning 12h — statistiques annuelles isolées de l'application principale. */
 (function (global) {
   'use strict';
-  function create({S,G,totaux,fmt,$,repos}) {
+  function create({S,G,totaux,fmt,$,repos,CMP}) {
     if(!document.getElementById('p12AnnualMobileStyles')){
       const style=document.createElement('style');
       style.id='p12AnnualMobileStyles';
@@ -63,6 +63,62 @@
       if(!sa.dataset.bound){sa.addEventListener('change',compareYears);sb.addEventListener('change',compareYears);sa.dataset.bound='1';}
       compareYears();
     }
+
+    function renderCustomPeriod(){
+      const from=$('annualPeriodFrom').value,to=$('annualPeriodTo').value;
+      const status=$('annualPeriodStatus'),result=$('annualPeriodResult');
+      if(!from||!to){status.textContent='Choisis une date de début et une date de fin.';result.innerHTML='';return;}
+      if(from>to){status.textContent='La date de début doit être antérieure ou égale à la date de fin.';result.innerHTML='';return;}
+      const start=new Date(from+'T12:00:00'),end=new Date(to+'T12:00:00');
+      const monthCount=(end.getFullYear()-start.getFullYear())*12+end.getMonth()-start.getMonth()+1;
+      const data={posts:0,nights:0,saturday:0,sunday:0,holiday:0,absence:0,hours:0,hoursToRecover:0,hoursRecovered:0,codes:{},leave:{CA:0,RTT:0,RC:0,RP:0,RH:0,RR:0,FE:0},recorded:0};
+      const days=Math.round((end-start)/86400000)+1;
+      for(let n=0;n<days;n++){
+        const d=new Date(start);d.setDate(start.getDate()+n);
+        const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+        const entry=S.j[key];if(!entry||!entry.t)continue;
+        data.recorded++;
+        const code=entry.t,category=CMP?.[code]||'';
+        const daily=totaux(key);
+        data.hours+=daily.r;data.hoursToRecover+=daily.hra;data.hoursRecovered+=daily.hrr;
+        if(G(code)){
+          data.posts++;data.codes[code]=(data.codes[code]||0)+1;
+          if(code==='N')data.nights++;
+          if(d.getDay()===6)data.saturday++;
+          if(d.getDay()===0)data.sunday++;
+        }else{
+          data.absence++;
+          if(data.leave[category]!==undefined)data.leave[category]++;
+          if(data.leave[code]!==undefined)data.leave[code]++;
+        }
+        if(code==='RR')data.leave.RR++;
+        if(code==='FE')data.leave.FE++;
+      }
+      const fmtHours=v=>fmt(v)+' h';
+      const metric=(label,value,suffix='')=>'<div class="annual-period-metric"><span>'+label+'</span><strong>'+fmt(value)+suffix+'</strong></div>';
+      const metrics=[
+        metric('Gardes travaillées',data.posts),
+        metric('Heures OAT',fmt(data.hours)),
+        metric('Nuits',data.nights),
+        metric('Samedis travaillés',data.saturday),
+        metric('Dimanches travaillés',data.sunday),
+        metric('Postes le week-end',data.saturday+data.sunday),
+        metric('Moyenne de gardes / mois',fmt(data.posts/monthCount)),
+        metric('Journées avec une saisie',data.recorded)
+      ].join('');
+      const codes=Object.entries(data.codes).sort((a,b)=>b[1]-a[1]).map(([code,count])=>'<div><span>'+code+'</span><b>'+fmt(count)+' poste(s)</b></div>').join('');
+      const leaveLabels=[['CA','Congés annuels'],['RTT','RTT'],['RC','Repos compensateurs'],['RP','Repos de temps partiel'],['RH','Repos hebdomadaires'],['RR','Récupérations d’heures'],['FE','Récupérations jours fériés']];
+      const leaves=leaveLabels.filter(([k])=>data.leave[k]>0).map(([k,label])=>'<div><span>'+label+'</span><b>'+fmt(data.leave[k])+' jour(s)</b></div>').join('');
+      const range=start.toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'})+' au '+end.toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
+      status.textContent=range+' · '+days+' jour(s) calendaires · '+monthCount+' mois concernés';
+      result.innerHTML='<div class="annual-period-range">'+range+'</div><div class="annual-period-grid">'+metrics+'</div><div class="annual-period-section"><h4>Répartition des gardes par code horaire</h4>'+(codes?'<div class="annual-period-list">'+codes+'</div>':'<p class="muted">Aucune garde sur cette période.</p>')+'</div><div class="annual-period-section"><h4>Congés et récupérations</h4>'+(leaves?'<div class="annual-period-list">'+leaves+'</div>':'<p class="muted">Aucun congé ou repos de ces catégories saisi sur cette période.</p>')+'</div><div class="annual-period-hours"><span>Heures à récupérer</span><b>'+fmtHours(data.hoursToRecover)+'</b><span>Heures récupérées</span><b>'+fmtHours(data.hoursRecovered)+'</b></div><p class="annual-period-note">La moyenne mensuelle est calculée sur les mois calendaires touchés par la période. Les heures et journées sont issues des saisies présentes dans le planning.</p>';
+    }
+    function initCustomPeriod(y){
+      const from=$('annualPeriodFrom'),to=$('annualPeriodTo');if(!from||!to)return;
+      if(!from.value&&!to.value){from.value=String(y)+'-01-01';to.value=String(y)+'-12-31';}
+      if(!from.dataset.bound){from.addEventListener('change',renderCustomPeriod);to.addEventListener('change',renderCustomPeriod);from.dataset.bound='1';}
+      renderCustomPeriod();
+    }
     function renderAnnualStats(y){
       const entries=Object.entries(S.j).filter(([k,e])=>k.startsWith(y+'-')&&e&&e.t);
       const work=entries.filter(([k,e])=>G(e.t));
@@ -76,6 +132,7 @@
       const hours=totaux(y+'-').r;
       const cards=[['Postes travaillés',work.length],['Nuits',nights],['Samedis travaillés',saturday],['Dimanches travaillés',sunday],['Jours fériés travaillés',holiday],['Absences / repos saisis',absence],['Heures OAT réalisées',fmt(hours)+' h']];
       $('annualStatsCards').innerHTML=cards.map(([a,b])=>`<div class="stat"><small>${a}</small><strong>${b}</strong></div>`).join('');
+      initCustomPeriod(y);
       initYearComparator(y);
       const monthly=[];
       for(let m=0;m<12;m++){
