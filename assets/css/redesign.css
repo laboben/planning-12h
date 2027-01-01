@@ -1081,3 +1081,18 @@ body :is(input,select,textarea){font-weight:500!important}
  body h3{font-size:calc(16px * var(--p12-type-scale))!important}
  body :is(p,li,dt,dd,td){font-size:calc(13.5px * var(--p12-type-scale))!important}
 }
+
+
+/* v124 — taille discrète et homogène des champs et menus */
+body :is(input,select,textarea),
+body :is(input,select,textarea)::placeholder,
+body :is(select,option,optgroup){
+  font-size:12px!important;
+  line-height:1.4!important;
+}
+body :is(input,select,textarea){font-weight:500!important}
+@media(max-width:600px){
+  body :is(input,select,textarea),
+  body :is(input,select,textarea)::placeholder,
+  body :is(select,option,optgroup){font-size:12px!important}
+}
