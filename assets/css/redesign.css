@@ -1021,3 +1021,17 @@ body.light-mode button.primary,body.light-mode .primary-action,body.light-mode #
 body.light-mode .grid .d.sel{background:color-mix(in srgb,var(--theme-accent) 13%,white);border-color:var(--theme-accent)}
 body.light-mode button:focus-visible,body.light-mode input:focus-visible,body.light-mode select:focus-visible,body.light-mode textarea:focus-visible{outline-color:color-mix(in srgb,var(--theme-accent) 45%,transparent)}
 @media(max-width:520px){.theme-palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-palette-grid button{font-size:11px;padding:7px}}
+
+
+/* v49 — annulation immédiate de la dernière modification du planning */
+.undo-toast{
+ position:fixed;z-index:1200;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
+ display:flex;align-items:center;gap:12px;width:min(560px,calc(100% - 28px));box-sizing:border-box;
+ padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--card);
+ color:var(--ink);box-shadow:0 10px 32px rgba(0,0,0,.24)
+}
+.undo-toast[hidden]{display:none}
+.undo-toast span{flex:1;min-width:0;font-size:12px;line-height:1.4}
+.undo-toast button{flex:0 0 auto;min-height:38px;padding:7px 13px;border-color:var(--theme-accent);color:var(--ink);font-weight:800}
+body.light-mode .undo-toast{background:#fff;border-color:#dce5e9;box-shadow:0 10px 30px rgba(25,45,55,.16)}
+@media(max-width:420px){.undo-toast{bottom:calc(12px + env(safe-area-inset-bottom));gap:8px;padding:9px 10px}.undo-toast span{font-size:11px}.undo-toast button{min-height:36px;padding:6px 10px}}
