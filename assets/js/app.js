@@ -511,8 +511,8 @@ function refreshPayComparison(){
 function renderPayAccuracySummary(){
  const host=$('payAccuracySummary');if(!host)return;
  const fmtE=x=>Number(x).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
- const parseE=x=>{const n=Number(String(x??'').replace(/[^0-9,.-]/g,'').replace(/\\s/g,'').replace(',','.'));return Number.isFinite(n)?n:NaN};
- const rows=Object.entries(S.payActual||{}).filter(([k,v])=>/^\\d{4}-\\d{2}$/.test(k)&&Number.isFinite(Number(v))&&Number(v)>0).sort((a,b)=>a[0].localeCompare(b[0])).map(([key,actual])=>{
+ const parseE=x=>{const n=Number(String(x??'').replace(/[^0-9,.-]/g,'').replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:NaN};
+ const rows=Object.entries(S.payActual||{}).filter(([k,v])=>/^\d{4}-\d{2}$/.test(k)&&Number.isFinite(Number(v))&&Number(v)>0).sort((a,b)=>a[0].localeCompare(b[0])).map(([key,actual])=>{
   const [year,month]=key.split('-').map(Number),estimateLabel=(paie(year,month-1).find(x=>x[0]==='Net à payer estimé')||[])[1],estimate=parseE(estimateLabel);
   return Number.isFinite(estimate)?{key,actual:Number(actual),estimate,delta:Number(actual)-estimate}:null;
  }).filter(Boolean).slice(-12);
