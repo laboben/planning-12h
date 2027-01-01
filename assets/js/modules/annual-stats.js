@@ -24,32 +24,10 @@
         const work=entries.filter(([k,e])=>G(e.t));
         const saturday=work.filter(([k])=>new Date(k+'T12:00').getDay()===6).length;
         const sunday=work.filter(([k])=>new Date(k+'T12:00').getDay()===0).length;
-        const codes={};work.forEach(([k,e])=>codes[e.t]=(codes[e.t]||0)+1);
-        const totals=totaux(year+'-');
-        const leave=typeof repos==='function'?repos(year):[];
-        const findLeave=key=>leave.find(x=>x[0]===key)||[];
-        const ca=findLeave('CA'),rtt=findLeave('RTT'),rc=findLeave('RC'),rp=findLeave('RP'),rh=findLeave('RH');
-        return {year,posts:work.length,hours:totals.r,nights:work.filter(([k,e])=>e.t==='N').length,
-          saturday,sunday,weekend:saturday+sunday,codes,caUsed:Number(ca[2]||0),caEntitled:Number(ca[1]||0),
-          rttUsed:Number(rtt[2]||0),rttEntitled:Number(rtt[1]||0),rcUsed:Number(rc[2]||0),rcEntitled:Number(rc[1]||0),
-          rpUsed:Number(rp[2]||0),rhUsed:Number(rh[2]||0),hoursToRecover:totals.hra,hoursRecovered:totals.hrr};
-      };
-      const x=summarize(a),z=summarize(b);
-      const delta=(v,w)=>{const d=v-w,p=w?d/Math.abs(w)*100:null;return '<span class="annual-compare-delta '+(d>0?'positive':d<0?'negative':'neutral')+'">'+(d>0?'+':'')+fmt(d)+(p===null?'':' ('+(p>0?'+':'')+fmt(p)+' %)')+'</span>'};
-      const count=(label,k,suffix='')=>'<div class="annual-compare-metric"><span>'+label+'</span><strong>'+fmt(x[k])+suffix+'</strong><small>'+fmt(z[k])+suffix+' en '+z.year+' · '+delta(x[k],z[k])+'</small></div>';
-      const metrics=[
-        count('Gardes travaillées','posts'),
-        count('Heures OAT','hours',' h'),
-        count('Nuits','nights'),
-        count('Postes le week-end','weekend'),
-        count('Samedis travaillés','saturday'),
-        count('Dimanches travaillés','sunday')
-      ].join('');
-      const keys=[...new Set([...Object.keys(x.codes),...Object.keys(z.codes)])].sort((u,v)=>u.localeCompare(v,'fr'));
-      const codes=keys.length?'<div class="annual-compare-subtitle">Répartition des postes par code</div><div class="annual-compare-code-list">'+keys.map(k=>'<div><span>'+k+'</span><b>'+fmt(x.codes[k]||0)+'</b><small>'+fmt(z.codes[k]||0)+' en '+z.year+' · '+delta(x.codes[k]||0,z.codes[k]||0)+'</small></div>').join('')+'</div>':'<p class="muted">Aucun poste travaillé sur ces deux années.</p>';
-      const leaves='<div class="annual-compare-subtitle">Congés et récupérations</div><div class="annual-compare-leave-list">'+[
+        const codes='<details class="annual-compare-disclosure"><summary>Répartition des postes par code</summary>'+(keys.length?'<div class="annual-compare-code-list">'+keys.map(k=>'<div><span>'+k+'</span><b>'+fmt(x.codes[k]||0)+'</b><small>'+fmt(z.codes[k]||0)+' en '+z.year+' · '+delta(x.codes[k]||0,z.codes[k]||0)+'</small></div>').join('')+'</div>':'<p class="muted">Aucun poste travaillé sur ces deux années.</p>')+'</details>';
+      const leaves='<details class="annual-compare-disclosure"><summary>Congés et récupérations</summary><div class="annual-compare-leave-list">'+[
         ['Congés annuels posés','caUsed','caEntitled'],['RTT utilisés','rttUsed','rttEntitled'],['Repos compensateurs utilisés','rcUsed','rcEntitled'],['Repos de temps partiel utilisés','rpUsed',null],['Repos hebdomadaires saisis','rhUsed',null],['Heures à récupérer','hoursToRecover',null],['Heures récupérées','hoursRecovered',null]
-      ].map(([label,key,ent])=>'<div><span>'+label+'</span><b>'+fmt(x[key])+(ent?' / '+fmt(x[ent]):'')+'</b><small>'+fmt(z[key])+(ent?' / '+fmt(z[ent]):'')+' en '+z.year+' · '+delta(x[key],z[key])+'</small></div>').join('')+'</div>';
+      ].map(([label,key,ent])=>'<div><span>'+label+'</span><b>'+fmt(x[key])+(ent?' / '+fmt(x[ent]):'')+'</b><small>'+fmt(z[key])+(ent?' / '+fmt(z[ent]):'')+' en '+z.year+' · '+delta(x[key],z[key])+'</small></div>').join('')+'</div></details>';
       $('annualCompareResult').innerHTML='<div class="annual-compare-years"><b>'+x.year+'</b><span>comparé à</span><b>'+z.year+'</b></div><div class="annual-compare-grid">'+metrics+'</div>'+codes+leaves+'<p class="annual-compare-note">Les heures OAT et les compteurs sont calculés à partir des journées enregistrées. Les congés et repos affichent les droits calculés lorsqu’ils sont disponibles et les jours saisis.</p>';
     }
     function initYearComparator(y){
