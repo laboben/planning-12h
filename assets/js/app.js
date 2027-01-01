@@ -506,7 +506,21 @@ function refreshPayComparison(){
  if(input.value!==''&&Number.isFinite(n)){
   const actual=Number(input.value),delta=actual-n,fmtE=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
   out.innerHTML='<strong>'+fmtE(delta>=0?delta:-delta)+' '+(delta>0?'au-dessus de l’estimation':delta<0?'en dessous de l’estimation':'· identique')+'</strong><small>Net estimé : '+estimate+' · Net réel : '+fmtE(actual)+'</small>';
- }else out.innerHTML='Renseigne ton bulletin pour comparer.';renderPayHistory();
+ }else out.innerHTML='Renseigne ton bulletin pour comparer.';renderPayHistory();renderPayAccuracySummary();
+}
+function renderPayAccuracySummary(){
+ const host=$('payAccuracySummary');if(!host)return;
+ const fmtE=x=>Number(x).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+ const parseE=x=>{const n=Number(String(x??'').replace(/[^0-9,.-]/g,'').replace(/\\s/g,'').replace(',','.'));return Number.isFinite(n)?n:NaN};
+ const rows=Object.entries(S.payActual||{}).filter(([k,v])=>/^\\d{4}-\\d{2}$/.test(k)&&Number.isFinite(Number(v))&&Number(v)>0).sort((a,b)=>a[0].localeCompare(b[0])).map(([key,actual])=>{
+  const [year,month]=key.split('-').map(Number),estimateLabel=(paie(year,month-1).find(x=>x[0]==='Net à payer estimé')||[])[1],estimate=parseE(estimateLabel);
+  return Number.isFinite(estimate)?{key,actual:Number(actual),estimate,delta:Number(actual)-estimate}:null;
+ }).filter(Boolean).slice(-12);
+ if(!rows.length){host.innerHTML='<p class="pay-accuracy-empty">Le bilan apparaîtra dès qu’un net réel et une estimation seront disponibles pour au moins un mois.</p>';return}
+ const meanAbs=rows.reduce((s,x)=>s+Math.abs(x.delta),0)/rows.length,meanSigned=rows.reduce((s,x)=>s+x.delta,0)/rows.length,worst=rows.reduce((a,b)=>Math.abs(a.delta)>=Math.abs(b.delta)?a:b),monthLabel=k=>{const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})},trend=rows.slice(-6);
+ const direction=Math.abs(meanSigned)<1?'globalement équilibrées':meanSigned>0?'en moyenne sous-estimées':'en moyenne surestimées';
+ const list=trend.map(x=>'<div class="pay-accuracy-row"><span>'+monthLabel(x.key)+'</span><span>Estimé '+fmtE(x.estimate)+'</span><span>Réel '+fmtE(x.actual)+'</span><b class="'+(Math.abs(x.delta)<1?'neutral':x.delta>0?'positive':'negative')+'">'+(x.delta>0?'+':'')+fmtE(x.delta)+'</b></div>').join('');
+ host.innerHTML='<div class="pay-accuracy-metrics"><div><small>Écart moyen</small><strong>'+fmtE(meanAbs)+'</strong><span>différence absolue moyenne</span></div><div><small>Biais moyen</small><strong class="'+(Math.abs(meanSigned)<1?'neutral':meanSigned>0?'positive':'negative')+'">'+(meanSigned>0?'+':'')+fmtE(meanSigned)+'</strong><span>estimations '+direction+'</span></div><div><small>Mois comparés</small><strong>'+rows.length+'</strong><span>sur les 12 derniers mois saisis</span></div></div><p class="pay-accuracy-worst"><b>Écart le plus important :</b> '+monthLabel(worst.key)+' · '+fmtE(Math.abs(worst.delta))+' '+(worst.delta>0?'de moins que le réel':'de plus que le réel')+'.</p><div class="pay-accuracy-list"><strong>Évolution des écarts récents</strong>'+list+'</div><p class="pay-accuracy-note">Comparaison calculée à partir des postes enregistrés et des paramètres de paie actuellement configurés. Les primes, retenues ou régularisations non paramétrées peuvent expliquer certains écarts.</p>';
 }
 $('actualPay')?.addEventListener('change',()=>{const key=monthKey(vue.getFullYear(),vue.getMonth()),v=$('actualPay').value;S.payActual=S.payActual||{};if(v==='')delete S.payActual[key];else S.payActual[key]=Math.max(0,Number(v)||0);save();refreshPayComparison()});
 function refreshRhythmInsights(){
