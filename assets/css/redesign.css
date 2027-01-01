@@ -516,3 +516,59 @@ body.light-mode input::placeholder,body.light-mode textarea::placeholder{color:#
   font-weight:700;
   white-space:normal;
 }
+
+
+/* v43 — palette de boutons adoucie et action du simulateur centrée */
+:root{
+  --acc:#79b6a8;
+  --on:#102a2a;
+  --accent-soft:rgba(121,182,168,.14);
+}
+.tabs button[aria-selected=true]{
+  color:#b9e0d6;
+  border-color:rgba(121,182,168,.32);
+}
+button:hover{border-color:#79b6a8}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline-color:rgba(121,182,168,.32);
+}
+button.primary,#ccadd,#exp,#imp,#eva,.primary-action,
+.types button.on{
+  background:#668f87;
+  color:#f5fbf8;
+  border-color:#668f87;
+  box-shadow:none;
+}
+button.primary:hover,#ccadd:hover,#exp:hover,#imp:hover,#eva:hover,.primary-action:hover,
+.types button.on:hover{
+  background:#79a69c;
+  color:#fff;
+  border-color:#79a69c;
+}
+[data-home-section="homeAdvanced"] #leavePanel #runLeaveSim{
+  display:block;
+  width:min(100%,240px);
+  min-height:46px;
+  margin:12px auto 4px;
+  padding:10px 18px;
+  border-radius:12px;
+  text-align:center;
+}
+body.light-mode .tabs button[aria-selected=true]{
+  background:#e2f0ed;
+  color:#28665e;
+  border-color:#c3ddd7;
+}
+body.light-mode button.primary,body.light-mode .primary-action,
+body.light-mode #ccadd,body.light-mode #exp,body.light-mode #imp,body.light-mode #eva,
+body.light-mode .types button.on{
+  background:#477e78;
+  color:#fff;
+  border-color:#477e78;
+}
+body.light-mode button.primary:hover,body.light-mode .primary-action:hover,
+body.light-mode #ccadd:hover,body.light-mode #exp:hover,body.light-mode #imp:hover,body.light-mode #eva:hover,
+body.light-mode .types button.on:hover{
+  background:#386c66;
+  border-color:#386c66;
+}
