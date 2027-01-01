@@ -54,7 +54,7 @@
           rows.push([x.monthLabel,x.posts,x.nights,x.weekend,x.absence,csvNumber(x.hours),csvNumber(t.sup),csvNumber(t.hra),csvNumber(t.hrr)]);
         }
         rows.push(['TOTAL',work.length,nights,weekend,totalAbsence,csvNumber(hours),csvNumber(total.sup),csvNumber(total.hra),csvNumber(total.hrr)]);
-        const csv='\\ufeff'+rows.map(row=>row.map(csvCell).join(';')).join('\\r\\n');
+        const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');
         const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
         a.href=url;a.download='planning12-synthese-mensuelle-'+y+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       };
