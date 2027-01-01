@@ -1119,3 +1119,27 @@ body :is(input,select,textarea){font-weight:500!important}
 .annual-compare-note{margin:12px 0 0;color:var(--mut);font-size:10px;line-height:1.5}
 body.light-mode .annual-compare-metric,body.light-mode .annual-compare-code-list>div,body.light-mode .annual-compare-leave-list>div{background:#f7f9fa;border-color:#dce5e9}
 @media(max-width:600px){.annual-compare-card{padding:13px}.annual-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.annual-compare-selectors{gap:7px}.annual-compare-years{margin:5px 0 11px}.annual-compare-metric{padding:9px}.annual-compare-metric>strong{font-size:20px}.annual-compare-code-list,.annual-compare-leave-list{grid-template-columns:1fr}}
+
+
+/* v126 — bilan d'activité sur période personnalisée */
+.annual-period-card{padding:16px}
+.annual-period-selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.annual-period-selectors label{display:grid;gap:6px;min-width:0;font-weight:700}
+.annual-period-selectors input{width:100%;min-width:0;box-sizing:border-box}
+.annual-period-status{margin:8px 0;color:var(--mut);font-size:11px}
+.annual-period-range{margin:10px 0 12px;color:var(--ink);font-size:13px;font-weight:750}
+.annual-period-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.annual-period-metric,.annual-period-list>div,.annual-period-hours{min-width:0;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--card2)}
+.annual-period-metric span,.annual-period-hours span{display:block;color:var(--mut);font-size:11px}
+.annual-period-metric strong{display:block;margin-top:5px;color:var(--ink);font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.annual-period-section{margin-top:16px}
+.annual-period-section h4{margin:0 0 8px;color:var(--ink);font-size:13px}
+.annual-period-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.annual-period-list>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.annual-period-list span{color:var(--mut);font-size:11px}
+.annual-period-list b{color:var(--ink);font-size:13px;text-align:right}
+.annual-period-hours{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin-top:14px}
+.annual-period-hours b{font-size:13px;font-variant-numeric:tabular-nums}
+.annual-period-note{margin:12px 0 0;color:var(--mut);font-size:10px;line-height:1.5}
+body.light-mode .annual-period-metric,body.light-mode .annual-period-list>div,body.light-mode .annual-period-hours{background:#f7f9fa;border-color:#dce5e9}
+@media(max-width:600px){.annual-period-card{padding:13px}.annual-period-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.annual-period-metric{padding:9px}.annual-period-metric strong{font-size:19px}.annual-period-list{grid-template-columns:1fr}.annual-period-selectors{gap:8px}}
