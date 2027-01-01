@@ -36,11 +36,17 @@
       $('annualStatsCodes').innerHTML=ranked.length?ranked.map(([code,count])=>`<div class="dash-bar" title="${code} : ${count} poste(s)"><i style="height:${Math.max(4,count/codeMax*72)}px;background:var(--acc)"></i><span>${code}</span><small>${count}</small></div>`).join(''):'<p class="muted">Aucun poste enregistré pour cette année.</p>';
       $('exportStats').onclick=()=>{
         const csvCell=value=>'"'+String(value??'').replace(/"/g,'""')+'"';
+        const csvNumber=value=>String(Number(value||0).toFixed(2)).replace('.',',');
         const totalAbsence=monthly.reduce((n,x)=>n+x.absence,0);
-        const rows=[['Mois','Postes travaillés','Nuits','Postes en week-end','Absences / repos saisis','Heures OAT']];
-        for(const x of monthly)rows.push([x.monthLabel,x.posts,x.nights,x.weekend,x.absence,String(x.hours).replace('.',',')]);
-        rows.push(['TOTAL',work.length,nights,weekend,totalAbsence,String(hours).replace('.',',')]);
-        const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');
+        const total=totaux(y+'-');
+        const rows=[['Mois','Postes travaillés','Nuits','Postes en week-end','Absences / repos saisis','Heures OAT','Heures supplémentaires payées','Heures à récupérer','Heures récupérées']];
+        for(let m=0;m<12;m++){
+          const pref=y+'-'+String(m+1).padStart(2,'0')+'-';
+          const t=totaux(pref),x=monthly[m];
+          rows.push([x.monthLabel,x.posts,x.nights,x.weekend,x.absence,csvNumber(x.hours),csvNumber(t.sup),csvNumber(t.hra),csvNumber(t.hrr)]);
+        }
+        rows.push(['TOTAL',work.length,nights,weekend,totalAbsence,csvNumber(hours),csvNumber(total.sup),csvNumber(total.hra),csvNumber(total.hrr)]);
+        const csv='\\ufeff'+rows.map(row=>row.map(csvCell).join(';')).join('\\r\\n');
         const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
         a.href=url;a.download='planning12-synthese-mensuelle-'+y+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       };
