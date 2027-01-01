@@ -2,6 +2,12 @@
 (function (global) {
   'use strict';
   function create({S,G,totaux,fmt,$}) {
+    if(!document.getElementById('p12AnnualMobileStyles')){
+      const style=document.createElement('style');
+      style.id='p12AnnualMobileStyles';
+      style.textContent='.annual-stats-mobile{display:none}.annual-stats-month{padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--card2);min-width:0}.annual-stats-month h4{margin:0 0 9px;text-transform:capitalize;font-size:14px}.annual-stats-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.annual-stats-values div{min-width:0}.annual-stats-values small{display:block;color:var(--mut);font-size:10px;line-height:1.3}.annual-stats-values strong{display:block;font-size:16px;overflow-wrap:anywhere;margin-top:2px}@media(max-width:650px){#annualStatsTable>table{display:none}.annual-stats-mobile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}@media(max-width:360px){.annual-stats-mobile{grid-template-columns:1fr}}';
+      document.head.appendChild(style);
+    }
     function renderAnnualStats(y){
       const entries=Object.entries(S.j).filter(([k,e])=>k.startsWith(y+'-')&&e&&e.t);
       const work=entries.filter(([k,e])=>G(e.t));
@@ -23,7 +29,9 @@
       }
       const max=Math.max(1,...monthly.map(x=>x.posts));
       $('annualStatsChart').innerHTML=monthly.map(x=>`<div class="dash-bar" title="${x.month} : ${x.posts} postes, ${x.nights} nuits, ${fmt(x.hours)} h"><i style="height:${Math.max(4,x.posts/max*100)}px;background:var(--acc)"></i><span>${x.month}</span><small>${x.posts}</small></div>`).join('');
-      $('annualStatsTable').innerHTML='<table><tr><th>Mois</th><th>Postes</th><th>Nuits</th><th>Week-end</th><th>Absences / repos</th><th>Heures OAT</th></tr>'+monthly.map(x=>`<tr><td>${x.month}</td><td>${x.posts}</td><td>${x.nights}</td><td>${x.weekend}</td><td>${x.absence}</td><td>${fmt(x.hours)}</td></tr>`).join('')+'</table>';
+      const annualTable='<table><tr><th>Mois</th><th>Postes</th><th>Nuits</th><th>Week-end</th><th>Absences / repos</th><th>Heures OAT</th></tr>'+monthly.map(x=>`<tr><td>${x.month}</td><td>${x.posts}</td><td>${x.nights}</td><td>${x.weekend}</td><td>${x.absence}</td><td>${fmt(x.hours)}</td></tr>`).join('')+'</table>';
+      const annualMobile='<div class="annual-stats-mobile">'+monthly.map(x=>`<article class="annual-stats-month"><h4>${x.monthLabel}</h4><div class="annual-stats-values"><div><small>Postes</small><strong>${x.posts}</strong></div><div><small>Nuits</small><strong>${x.nights}</strong></div><div><small>Week-end</small><strong>${x.weekend}</strong></div><div><small>Absences / repos</small><strong>${x.absence}</strong></div><div><small>Heures OAT</small><strong>${fmt(x.hours)} h</strong></div></div></article>`).join('')+'</div>';
+      $('annualStatsTable').innerHTML=annualTable+annualMobile;
       const activeMonths=monthly.filter(x=>x.posts>0);
       const peak=monthly.reduce((a,b)=>b.posts>a.posts?b:a,monthly[0]);
       const avg=activeMonths.length?hours/activeMonths.length:0;
