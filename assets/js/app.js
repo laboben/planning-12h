@@ -32,7 +32,7 @@ function fbStatus(t){const e=$('fbStatus');if(e)e.textContent=t}
 const FB_DEFAULT={apiKey:'AIzaSyDarItgiNYBLPHaqwrJjgaOAfyLRTjqNxU',authDomain:'planning-12h-7f29f.firebaseapp.com',projectId:'planning-12h-7f29f',storageBucket:'planning-12h-7f29f.firebasestorage.app',messagingSenderId:'91955657162',appId:'1:91955657162:web:b0d3e427168e4d25417733',measurementId:'G-5GG304VERW'};
 function fbConfig(){return {...FB_DEFAULT,apiKey:FB_DEFAULT.apiKey}}
 function fbLoadConfig(){/* La clé Firebase est conservée localement entre les mises à jour du fichier, sur ce navigateur et cette origine. */}
-function fbInit(){const c=fbConfig();try{if(!c.apiKey)throw new Error('Clé Firebase absente. Clique sur « Se connecter » puis saisis la clé API de ton projet Firebase.');if(typeof firebase==='undefined'||!firebase.initializeApp)throw new Error('Les bibliothèques Firebase ne se sont pas chargées. Vérifie ta connexion Internet puis recharge la page.');fbApp=firebase.apps.length?firebase.app():firebase.initializeApp(c);fbAuth=firebase.auth();fbDb=firebase.firestore();fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});fbAuth.onAuthStateChanged(async u=>{fbUser=u||null;fbReady=!!u;fbSyncReady=false;if(u&&$('authOverlay'))$('authOverlay').classList.remove('open');const label=u?'Connecté · '+(u.displayName||u.email||'compte'):'☁ Se connecter';$('fbStatus').textContent=u?'Compte connecté · vérification des sauvegardes…':'Firebase prêt · choisis une méthode de connexion.';$('fbLogin').disabled=!!u;$('fbLogout').disabled=!u;$('fbPull').disabled=!u;$('fbPush').disabled=!u;$('fbLoginTop').textContent=label;$('fbLoginTop').classList.toggle('connected',!!u);$('fbLoginTop').disabled=!!u;$('fbTopStatus').textContent=u?'Vérification du cloud…':'Planning sauvegardé localement';if(u){await fbInitialSync();}});fbStatus('Firebase initialisé. Google et e-mail disponibles.');$('fbTopStatus').textContent='Prêt pour la connexion';return true}catch(e){const msg='Connexion indisponible : '+e.message;fbStatus(msg);$('fbTopStatus').textContent=msg;$('fbLoginTop').textContent='☁ Réessayer';return false}}
+function fbInit(){const c=fbConfig();try{if(!c.apiKey)throw new Error('Clé Firebase absente. Clique sur « Se connecter » puis saisis la clé API de ton projet Firebase.');if(typeof firebase==='undefined'||!firebase.initializeApp)throw new Error('Les bibliothèques Firebase ne se sont pas chargées. Vérifie ta connexion Internet puis recharge la page.');fbApp=firebase.apps.length?firebase.app():firebase.initializeApp(c);fbAuth=firebase.auth();fbDb=firebase.firestore();fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});fbAuth.onAuthStateChanged(async u=>{fbUser=u||null;window.dispatchEvent(new Event('plan12-account-change'));fbReady=!!u;fbSyncReady=false;if(u&&$('authOverlay'))$('authOverlay').classList.remove('open');const label=u?'Connecté · '+(u.displayName||u.email||'compte'):'☁ Se connecter';$('fbStatus').textContent=u?'Compte connecté · vérification des sauvegardes…':'Firebase prêt · choisis une méthode de connexion.';$('fbLogin').disabled=!!u;$('fbLogout').disabled=!u;$('fbPull').disabled=!u;$('fbPush').disabled=!u;$('fbLoginTop').textContent=label;$('fbLoginTop').classList.toggle('connected',!!u);$('fbLoginTop').disabled=!!u;$('fbTopStatus').textContent=u?'Vérification du cloud…':'Planning sauvegardé localement';if(u){await fbInitialSync();}});fbStatus('Firebase initialisé. Google et e-mail disponibles.');$('fbTopStatus').textContent='Prêt pour la connexion';return true}catch(e){const msg='Connexion indisponible : '+e.message;fbStatus(msg);$('fbTopStatus').textContent=msg;$('fbLoginTop').textContent='☁ Réessayer';return false}}
 function fbDoc(){if(!fbUser||!fbDb)throw new Error('Connecte-toi à Firebase avant de synchroniser.');return fbDb.collection('users').doc(fbUser.uid).collection('planning').doc('planning12')}
 let fbPushInFlight=null,fbRetryTimer=null,fbRetryCount=0,fbDirty=false,fbCloudRevision=null,fbCloudConflict=false;
 async function fbPush(show=true){
@@ -444,11 +444,42 @@ document.querySelectorAll('[data-dash-toggle]').forEach(c=>c.addEventListener('c
 // Navigation directe vers une date (mois/année) et retour à aujourd’hui
 $('quickDateJump')?.addEventListener('change',()=>{const v=$('quickDateJump').value;if(!v)return;const d=new Date(v+'T12:00:00');if(Number.isNaN(d.getTime()))return;sel=iso(d);vue=new Date(d.getFullYear(),d.getMonth(),1);rendu();});
 
-// Personnalisation des grandes sections de l’accueil — réglage local à l’appareil
-const homeSectionDefs=[['homeStats','Compteurs annuels'],['homeActivity','Activité et paie'],['homeChecks','Contrôles de cohérence'],['homeCalendar','Calendrier en un coup d’œil'],['homeForecast','Repères à venir'],['homeSummary','Récapitulatif annuel'],['homeAdvanced','Outils avancés']];
-const homeChildren=Array.from($('home').children);const homeSectionEls=[homeChildren[1],homeChildren[2],homeChildren[3],homeChildren[4],homeChildren[5],homeChildren[6],homeChildren[8]].filter(Boolean);homeSectionEls.forEach((el,i)=>{const def=homeSectionDefs[i];if(def)el.dataset.homeSection=def[0]});
-function applyHomeSectionPrefs(){let prefs={};try{prefs=JSON.parse(localStorage.getItem('plan12_home_sections')||'{}')}catch(e){}document.querySelectorAll('[data-home-section]').forEach(el=>{el.hidden=prefs[el.dataset.homeSection]===false});document.querySelectorAll('[data-home-section-toggle]').forEach(c=>c.checked=prefs[c.dataset.homeSectionToggle]!==false)}
-const homeToggleHost=$('homeSectionToggles');if(homeToggleHost){homeToggleHost.innerHTML=homeSectionDefs.map(([id,label])=>`<label><input type="checkbox" data-home-section-toggle="${id}" checked> ${label}</label>`).join('');homeToggleHost.addEventListener('change',e=>{const c=e.target.closest('[data-home-section-toggle]');if(!c)return;let p={};try{p=JSON.parse(localStorage.getItem('plan12_home_sections')||'{}')}catch(err){}p[c.dataset.homeSectionToggle]=c.checked;localStorage.setItem('plan12_home_sections',JSON.stringify(p));applyHomeSectionPrefs()})}applyHomeSectionPrefs();
+// Personnalisation des grands blocs du tableau de bord — préférences locales isolées par compte.
+const homeSectionDefs=[
+ ['homeStats','Compteurs annuels'],['homeActivity','Activité et paie'],['homeChecks','Contrôles de cohérence'],
+ ['homeCalendar','Calendrier en un coup d’œil'],['homeForecast','Repères à venir'],['homeSummary','Récapitulatif annuel'],['homeAdvanced','Outils avancés']
+];
+const homeDashboardKey=()=> 'plan12_dashboard_'+String(fbUser?.uid||'guest');
+function readHomeDashboardPrefs(){try{return JSON.parse(localStorage.getItem(homeDashboardKey())||'{}')||{}}catch(e){return {}}}
+function normalizedHomeOrder(order){const ids=homeSectionDefs.map(x=>x[0]),valid=Array.isArray(order)?order.filter((id,i)=>ids.includes(id)&&order.indexOf(id)===i):[];return [...valid,...ids.filter(id=>!valid.includes(id))]}
+function updateHomeMoveButtons(form){const rows=[...form.querySelectorAll('[data-home-preference-row]')];rows.forEach((row,i)=>{const up=row.querySelector('[data-home-section-move="up"]'),down=row.querySelector('[data-home-section-move="down"]');if(up)up.disabled=i===0;if(down)down.disabled=i===rows.length-1})}
+function renderHomeDashboardPreferenceForm(prefs=readHomeDashboardPrefs()){
+ const form=$('homeDashboardPreferencesForm');if(!form)return;
+ const visible=prefs.visible||{},order=normalizedHomeOrder(prefs.order),list=form.querySelector('.dashboard-preference-list');
+ order.forEach(id=>{const row=list.querySelector('[data-home-preference-row="'+id+'"]');if(row)list.appendChild(row)});
+ homeSectionDefs.forEach(([id])=>{const input=form.querySelector('[data-home-section-toggle="'+id+'"]');if(input)input.checked=visible[id]!==false});
+ updateHomeMoveButtons(form);
+}
+function applyHomeSectionPrefs(prefs=readHomeDashboardPrefs()){
+ const host=$('homeDashboardSections');if(!host)return;
+ const visible=prefs.visible||{},order=normalizedHomeOrder(prefs.order);
+ order.forEach(id=>{const el=host.querySelector('[data-home-section="'+id+'"]');if(el)host.appendChild(el)});
+ order.forEach(id=>{const el=host.querySelector('[data-home-section="'+id+'"]');if(el)el.hidden=visible[id]===false});
+}
+function loadHomeDashboardPreferences(){const prefs=readHomeDashboardPrefs();renderHomeDashboardPreferenceForm(prefs);applyHomeSectionPrefs(prefs)}
+function moveHomeDashboardPreference(button){const row=button.closest('[data-home-preference-row]'),form=button.closest('#homeDashboardPreferencesForm');if(!row||!form)return;if(button.dataset.homeSectionMove==='up'&&row.previousElementSibling)row.parentNode.insertBefore(row,row.previousElementSibling);if(button.dataset.homeSectionMove==='down'&&row.nextElementSibling)row.parentNode.insertBefore(row.nextElementSibling,row);updateHomeMoveButtons(form)}
+const homeDashboardForm=$('homeDashboardPreferencesForm');
+if(homeDashboardForm){
+ homeDashboardForm.addEventListener('click',ev=>{const button=ev.target.closest('[data-home-section-move]');if(button)moveHomeDashboardPreference(button)});
+ homeDashboardForm.addEventListener('submit',ev=>{
+  ev.preventDefault();const visible={};homeSectionDefs.forEach(([id])=>{visible[id]=!!homeDashboardForm.querySelector('[data-home-section-toggle="'+id+'"]')?.checked});
+  const order=[...homeDashboardForm.querySelectorAll('[data-home-preference-row]')].map(row=>row.dataset.homePreferenceRow);
+  try{const prefs={visible,order};localStorage.setItem(homeDashboardKey(),JSON.stringify(prefs));applyHomeSectionPrefs(prefs);const status=$('homeDashboardPreferencesStatus');if(status)status.textContent='Ton tableau de bord a été personnalisé et enregistré pour ce compte.'}
+  catch(err){const status=$('homeDashboardPreferencesStatus');if(status)status.textContent='Impossible d’enregistrer ces préférences : '+err.message}
+ });
+}
+window.addEventListener('plan12-account-change',loadHomeDashboardPreferences);
+loadHomeDashboardPreferences();
 // Mode compact : densifie l’interface sur petit écran sans changer les données
 $('compactMode')?.addEventListener('change',e=>{uiPrefs.compact=e.target.checked;localStorage.setItem('plan12_ui',JSON.stringify(uiPrefs));applyUiPrefs()});
 window.addEventListener('online',refreshNetworkBadge);window.addEventListener('offline',refreshNetworkBadge);refreshNetworkBadge();applyDashboardPrefs();refreshAdvancedDashboard();
@@ -541,7 +572,7 @@ async function refreshBackupHealth(){
  }
  el.innerHTML=backupCardsHtml+cloudAlert+'<p class="rhythm-note">'+warning+'</p>';
 }
-function enhancedDashboard(y){oldDashboard(y);refreshAdvancedDashboard();refreshNetworkBadge();applyDashboardPrefs();refreshRhythmInsights();refreshFatigueAlerts(y);refreshAnnualOverview(y);decorateMiniCalendar();refreshPayComparison();refreshBackupHealth()}
+function enhancedDashboard(y){oldDashboard(y);refreshAdvancedDashboard();refreshNetworkBadge();applyDashboardPrefs();loadHomeDashboardPreferences();refreshRhythmInsights();refreshFatigueAlerts(y);refreshAnnualOverview(y);decorateMiniCalendar();refreshPayComparison();refreshBackupHealth()}
 dashboard=enhancedDashboard;
 const baseRendu=rendu;rendu=function(){baseRendu();refreshPayComparison();decorateMiniCalendar()};
 const baseAutoBackupStatus=autoBackupStatus;autoBackupStatus=function(){baseAutoBackupStatus();refreshBackupHealth()};
