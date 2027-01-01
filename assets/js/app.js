@@ -135,10 +135,7 @@ const SH=['J','P','TR','M','S','H','W'],BASE_SH=SH.slice(),G=t=>SH.includes(t)||
 const GEN={J:{rc:5},P:{rc:5},TR:{rtt:.7},N:{rc:5},H:{rc:5}},CMP={R:'RH',RC:'RC',RP:'RP',RTT:'RTT',CA:'CA'},WE={CSN:1},ABSC={};
 const BASE_GEN=JSON.parse(JSON.stringify(GEN)),BASE_CMP={...CMP},BASE_WE={...WE},BASE_ABSC={...ABSC},BASE_CODE_KEYS=Object.keys(T).filter(k=>k!=='X');
 const {esc}=window.P12Utils;
-function autoHr(e){if(!G(e.t)||!e.d||!e.f)return 0;const dur=((mn(e.f)-mn(e.d)+1440)%1440-(+e.p||0))/60;return Math.max(0,Math.round((dur-std(e.t)-(+e.hs||0))*100)/100)}
-function hrOf(e){return e.t==='RR'?(+e.hr||0):(e.hr!==undefined&&e.hr!==''?(+e.hr||0):autoHr(e))}
-function autoRec(e){if(!G(e.t)||!e.d||!e.f)return 0;const dur=((mn(e.f)-mn(e.d)+1440)%1440)/60;return Math.max(0,Math.round((std(e.t)-dur)*100)/100)}
-function recOf(e){return e.t==='RR'||!G(e.t)?0:(e.hq!==undefined&&e.hq!==''?(+e.hq||0):autoRec(e))}
+const {autoHr,hrOf,autoRec,recOf}=window.P12Calculations.createEntryHelpers({G,mn,std});
 function applyCodes(){
   for(const k of Object.keys(T))if(/^u\d/.test(k)){delete T[k];delete GEN[k];delete CMP[k];delete WE[k];delete ABSC[k]}
   const X=T.X;delete T.X;SH.splice(0,SH.length,...BASE_SH);
@@ -151,8 +148,7 @@ function applyCodes(){
   T.X=X;
 }
 applyCodes();let NC=1;
-const absH=()=>+S.va||7*S.quot/100;const calc=(e,k)=>{const r=calc0(e,k);return e.t==='N'?[r[0]*NC,r[1]*NC]:r};
-function calc0(e,k){if(e.t==='CSN'){const d=new Date(k+'T12:00'),h=d.getDay()%6&&!feries(d.getFullYear()).has(k)?(+S.csn||absH()):0;return[h,h]}if(G(e.t)){const hab=(+S.hab||0)/60;if(!e.d||!e.f)return[std(e.t)+hab,std(e.t)+hab];const m=s=>{const[h,n]=s.split(':');return +h*60+ +n};return[((m(e.f)-m(e.d)+1440)%1440-(+e.p||0))/60+hab,std(e.t)+hab]}const h=(['MA','F','GE'].includes(e.t)||ABSC[e.t])?absH():0;return[h,h]}
+const {absH,calc,calc0}=window.P12Calculations.create({S,G,mn,std,feries,ABSC,getNC:()=>NC});
 const {fmt}=window.P12Utils;
 function totaux(prefixe){let r=0,p=0,sup=0,hra=0,hrr=0,c={};for(const[k,e]of Object.entries(S.j))if(k.startsWith(prefixe)){const[a,b]=calc(e,k),h=+e.hs||0,q=hrOf(e),x=h+(e.t==='RR'?0:q);r+=Math.max(0,a-x);const rq=recOf(e);p+=x&&x>=a?0:Math.max(0,b-rq);sup+=h;hrr+=rq;if(e.t==='RR')hrr+=q;else hra+=q;c[e.t]=(c[e.t]||0)+1}return{r,p,sup,hra,hrr,c}}
 function feries(y){const a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114,p=new Date(y,Math.floor(n/31)-1,n%31+1);const f=[[0,1],[4,1],[4,8],[6,14],[7,15],[10,1],[10,11],[11,25]].map(([mo,d])=>iso(new Date(y,mo,d)));for(const d of[1,39,50])f.push(iso(new Date(y,p.getMonth(),p.getDate()+d)));return new Set(f)}
