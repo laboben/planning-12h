@@ -733,3 +733,170 @@ body.light-mode #calendarExportPanel #exportIcs:hover{
   #home .card-head>button{max-width:100%;width:100%}
   #home .advanced-panel .row>label{flex-basis:100%}
 }
+
+
+/* v46 — hiérarchie visuelle du tableau de bord : chiffres clés et repères */
+#home .stats[data-home-section="homeStats"]{
+  align-items:stretch;
+  gap:11px;
+}
+#home .stats[data-home-section="homeStats"] .stat{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:5px;
+  min-height:142px;
+  padding:17px;
+  border-radius:16px;
+  position:relative;
+  overflow:hidden;
+}
+#home .stats[data-home-section="homeStats"] .stat::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:3px;
+  border-radius:3px;
+  background:currentColor;
+  opacity:.65;
+}
+#home .stats[data-home-section="homeStats"] .stat>small:first-child{
+  color:var(--mut);
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.025em;
+  text-transform:uppercase;
+}
+#home .stats[data-home-section="homeStats"] .stat>strong{
+  display:block;
+  margin:5px 0 3px;
+  font-size:clamp(27px,3.2vw,35px);
+  line-height:1.08;
+  font-weight:820;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.045em;
+}
+#home .stats[data-home-section="homeStats"] .stat>small:not(:first-child){
+  color:var(--mut);
+  font-size:11px;
+  line-height:1.4;
+}
+#home .stats[data-home-section="homeStats"] .progress{
+  width:100%;
+  margin-top:auto;
+  height:7px;
+  overflow:hidden;
+  border-radius:99px;
+}
+#home .stats[data-home-section="homeStats"] .progress i{
+  display:block;
+  height:100%;
+  border-radius:inherit;
+  transition:width .25s ease;
+}
+#home .dash-welcome .dash-quick>span{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:4px;
+  min-height:76px;
+}
+#home .dash-welcome .dash-quick small{
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.035em;
+  text-transform:uppercase;
+}
+#home .dash-welcome .dash-quick strong{
+  font-size:clamp(18px,2.4vw,23px);
+  line-height:1.15;
+  font-variant-numeric:tabular-nums;
+}
+#home .dash-welcome .dash-quick em{
+  font-size:10px;
+  line-height:1.35;
+  opacity:.85;
+}
+#home .v48-forecast-grid>div{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  min-height:102px;
+  padding:14px;
+}
+#home .v48-forecast-grid>div>small{
+  color:var(--mut);
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.035em;
+  text-transform:uppercase;
+}
+#home .v48-forecast-grid>div>strong{
+  color:var(--ink);
+  font-size:clamp(18px,2.2vw,23px);
+  line-height:1.2;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+#home .v48-forecast-grid>div>em{
+  color:var(--mut);
+  font-size:11px;
+  line-height:1.4;
+}
+#home .dash-next #dashUpcoming{
+  display:grid;
+  gap:7px;
+}
+#home .dash-next #dashUpcoming>div,
+#home .dash-next #dashUpcoming>p{
+  min-width:0;
+  padding:9px 10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:rgba(120,145,170,.055);
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+#home .dash-bottom .card>h3,
+#home .dash-layout .card>h3{
+  margin-top:0;
+  margin-bottom:11px;
+}
+#home #dashActivity,
+#home #dashPay,
+#home #dashBars{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#home #dashBars>div{
+  min-width:0;
+}
+body.light-mode #home .stats[data-home-section="homeStats"] .stat>small:first-child,
+body.light-mode #home .stats[data-home-section="homeStats"] .stat>small:not(:first-child),
+body.light-mode #home .v48-forecast-grid>div>small,
+body.light-mode #home .v48-forecast-grid>div>em{
+  color:#687b88;
+}
+body.light-mode #home .v48-forecast-grid>div>strong{color:#263d4a}
+body.light-mode #home .dash-next #dashUpcoming>div,
+body.light-mode #home .dash-next #dashUpcoming>p{
+  background:#f7f9fa;
+  border-color:#dce5e9;
+}
+@media(max-width:750px){
+  #home .stats[data-home-section="homeStats"]{gap:8px}
+  #home .stats[data-home-section="homeStats"] .stat{
+    min-height:124px;
+    padding:13px;
+  }
+  #home .stats[data-home-section="homeStats"] .stat>strong{font-size:27px}
+  #home .dash-welcome .dash-quick>span{min-height:70px}
+  #home .v48-forecast-grid>div{min-height:0;padding:12px}
+}
+@media(max-width:390px){
+  #home .stats[data-home-section="homeStats"] .stat{min-height:112px;padding:11px}
+  #home .stats[data-home-section="homeStats"] .stat>strong{font-size:23px}
+  #home .stats[data-home-section="homeStats"] .stat>small{font-size:10px}
+  #home .dash-welcome .dash-quick>span{min-height:0;padding:10px}
+}
