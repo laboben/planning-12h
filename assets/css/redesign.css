@@ -263,3 +263,30 @@ body.light-mode input::placeholder,body.light-mode textarea::placeholder{color:#
 @media(max-width:750px){
   body.light-mode .bottom-nav{border:1px solid #dce5e9}
 }
+
+/* v34 — les trois commandes de navigation hebdomadaire restent alignées */
+[data-o="week"] .row:has(#weekSummaryPrev){
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch!important;
+  gap:7px!important;
+}
+[data-o="week"] #weekSummaryPrev,
+[data-o="week"] #weekSummaryNow,
+[data-o="week"] #weekSummaryNext{
+  width:100%;
+  min-width:0;
+  min-height:46px;
+  padding:8px 5px;
+  margin:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.25;
+  font-size:clamp(10px,2.7vw,13px);
+}
+@media(max-width:380px){
+  [data-o="week"] .row:has(#weekSummaryPrev){gap:5px!important}
+  [data-o="week"] #weekSummaryPrev,
+  [data-o="week"] #weekSummaryNow,
+  [data-o="week"] #weekSummaryNext{padding-inline:3px;font-size:10px}
+}
