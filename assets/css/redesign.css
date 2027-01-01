@@ -900,3 +900,102 @@ body.light-mode #home .dash-next #dashUpcoming>p{
   #home .stats[data-home-section="homeStats"] .stat>small{font-size:10px}
   #home .dash-welcome .dash-quick>span{min-height:0;padding:10px}
 }
+
+
+/* v47 — harmonisation générale des onglets hors Accueil */
+[data-o="plan"],[data-o="week"],[data-o="oat"],[data-o="paie"],[data-o="reg"]{color:var(--ink)}
+[data-o="plan"]>.nav,[data-o="oat"]>.nav,[data-o="paie"]>.nav{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;margin:0 0 16px;padding:10px 12px;
+ border:1px solid var(--line);border-radius:14px;background:var(--card2)
+}
+[data-o="plan"]>.nav strong,[data-o="oat"]>.nav strong,[data-o="paie"]>.nav strong{
+ flex:1;min-width:0;text-align:center;color:var(--ink);font-size:clamp(17px,2.4vw,22px);font-weight:800;letter-spacing:-.03em
+}
+[data-o="plan"]>.nav button,[data-o="oat"]>.nav button,[data-o="paie"]>.nav button{
+ flex:0 0 42px;width:42px;min-height:42px;padding:0;border-radius:11px;font-size:20px
+}
+[data-o="plan"]>.grid{gap:7px;margin-bottom:16px}
+[data-o="plan"]>.grid>b{padding:7px 2px;color:var(--mut);font-size:10px;font-weight:800;letter-spacing:.06em}
+[data-o="plan"]>.grid>.d{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:9px 5px;border-radius:12px;transition:border-color .16s,background .16s,transform .16s}
+[data-o="plan"]>.grid>.d:hover{transform:translateY(-1px)}
+[data-o="plan"] .types-tools{margin:0 0 12px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+[data-o="plan"] .types-tools label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+[data-o="plan"] .types-tools select{flex:1;min-width:160px}
+[data-o="plan"] .types{gap:8px}
+[data-o="plan"] .types button{min-height:48px;border-radius:11px;font-weight:800}
+[data-o="plan"] #jour{display:block;margin-bottom:7px;font-size:clamp(18px,2.5vw,23px);letter-spacing:-.025em}
+[data-o="plan"] label{min-width:0}
+[data-o="plan"] label>input,[data-o="plan"] label>select{width:100%;box-sizing:border-box}
+[data-o="plan"] details:not(.settings-technical){border:1px solid var(--line);background:var(--card2);border-radius:12px}
+[data-o="plan"] details>summary{padding:12px 13px;color:var(--ink);font-weight:750;cursor:pointer}
+[data-o="plan"] details[open]>summary{border-bottom:1px solid var(--line)}
+[data-o="plan"] .exchange-content{padding:13px}
+[data-o="week"] .settings-intro,[data-o="reg"] .settings-intro{margin-bottom:14px}
+[data-o="week"] .settings-intro h2,[data-o="reg"] .settings-intro h2{color:var(--ink);font-weight:820;letter-spacing:-.045em}
+[data-o="week"]>.card,[data-o="week"] .card,[data-o="oat"]>.card,[data-o="paie"]>.card{border-radius:16px}
+[data-o="week"] #weekSummaryStats,[data-o="oat"] #annualStatsCards,[data-o="oat"] #annualStatsInsights,[data-o="paie"] #payForecastStats{gap:10px}
+[data-o="week"] #weekSummaryStats .stat,[data-o="oat"] #annualStatsCards .stat,[data-o="oat"] #annualStatsInsights .stat,[data-o="oat"] .stats>.stat,[data-o="paie"] #payForecastStats .stat{
+ min-width:0;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--card2)
+}
+[data-o="week"] #weekSummaryStats .stat strong,[data-o="oat"] #annualStatsCards .stat strong,[data-o="oat"] #annualStatsInsights .stat strong,[data-o="oat"] .stats>.stat strong,[data-o="paie"] #payForecastStats .stat strong{
+ display:block;margin:6px 0;color:var(--ink);font-size:clamp(21px,2.6vw,29px);line-height:1.15;font-weight:820;letter-spacing:-.035em;font-variant-numeric:tabular-nums
+}
+[data-o="week"] #weekSummaryList>div,[data-o="week"] #weekSummaryList>.cycle-row{
+ margin:7px 0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2)
+}
+[data-o="oat"]>strong{display:block;margin:18px 0 9px!important;color:var(--ink);font-size:15px;font-weight:800;letter-spacing:-.015em}
+[data-o="oat"] table{width:100%;min-width:520px;border-radius:12px}
+[data-o="oat"] .card-head,[data-o="paie"] .card-head{align-items:flex-start;gap:12px}
+[data-o="oat"] .card-head h3,[data-o="paie"] .card-head h3{margin:0 0 5px;line-height:1.3}
+[data-o="oat"] .card-head .tag,[data-o="paie"] .card-head .tag{flex:0 0 auto;white-space:nowrap}
+[data-o="oat"] #annualStatsTable table{min-width:600px}
+[data-o="oat"] #fcAdvice{margin:12px 0 0;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card2);line-height:1.5}
+[data-o="paie"] #paie{margin-bottom:16px}
+[data-o="paie"] #paie dt{font-weight:650}
+[data-o="paie"] #paie dd{font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
+[data-o="paie"] .pay-forecast-card,[data-o="paie"] .pay-actual-card,[data-o="paie"] .pay-history-card,[data-o="paie"] .pay-edit{padding:16px}
+[data-o="paie"] .pay-compare{min-width:0;flex:1 1 220px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);line-height:1.45}
+[data-o="paie"] .pay-edit>summary{padding:13px 14px;color:var(--ink);font-weight:800;cursor:pointer}
+[data-o="paie"] .pay-edit-content{padding:0 14px 14px}
+[data-o="paie"] .pay-history-chart{padding:10px 0;overflow-x:auto}
+[data-o="reg"] .settings-group{border-radius:15px!important;box-shadow:0 4px 14px rgba(0,0,0,.035)!important}
+[data-o="reg"] .settings-group>summary{min-height:64px;padding:13px 15px}
+[data-o="reg"] .settings-group>summary b{font-size:14px;letter-spacing:-.01em}
+[data-o="reg"] .settings-group>summary .settings-icon{width:35px;height:35px;flex-basis:35px;border-radius:11px}
+[data-o="reg"] .settings-content{line-height:1.55}
+[data-o="reg"] .settings-content>h3{margin:10px 0 9px;font-size:15px;font-weight:800}
+[data-o="reg"] .settings-content p{line-height:1.55}
+[data-o="reg"] .settings-content input:not([type="checkbox"]):not([type="radio"]),[data-o="reg"] .settings-content select,[data-o="reg"] .settings-content textarea{width:100%;box-sizing:border-box}
+[data-o="reg"] .settings-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+[data-o="reg"] .settings-actions button{flex:1 1 175px;min-width:0;min-height:44px}
+[data-o="reg"] .settings-note{display:grid;gap:5px;margin:2px 0 12px}
+[data-o="reg"] .settings-note b{color:var(--ink);font-size:13px}
+[data-o="reg"] .settings-note span{color:var(--mut);font-size:12px;line-height:1.5}
+[data-o="reg"] .settings-subgroup{overflow:hidden}
+[data-o="reg"] .settings-subgroup>summary{min-height:55px}
+[data-o="reg"] .sub-content{line-height:1.55}
+body.light-mode [data-o="week"] #weekSummaryStats .stat,body.light-mode [data-o="oat"] #annualStatsCards .stat,body.light-mode [data-o="oat"] #annualStatsInsights .stat,body.light-mode [data-o="oat"] .stats>.stat,body.light-mode [data-o="paie"] #payForecastStats .stat,body.light-mode [data-o="week"] #weekSummaryList>div,body.light-mode [data-o="week"] #weekSummaryList>.cycle-row,body.light-mode [data-o="paie"] .pay-compare,body.light-mode [data-o="oat"] #fcAdvice{background:#f7f9fa;border-color:#dce5e9}
+body.light-mode [data-o="plan"]>.nav,body.light-mode [data-o="oat"]>.nav,body.light-mode [data-o="paie"]>.nav,body.light-mode [data-o="plan"] .types-tools{background:#f7f9fa;border-color:#dce5e9}
+@media(max-width:750px){
+ [data-o="plan"]>.nav,[data-o="oat"]>.nav,[data-o="paie"]>.nav{min-height:50px;margin-bottom:12px;padding:7px 9px}
+ [data-o="plan"]>.grid{gap:4px}
+ [data-o="plan"]>.grid>.d{min-height:57px;padding:6px 2px;gap:3px}
+ [data-o="plan"] .types{gap:6px}
+ [data-o="plan"] .types button{min-height:44px;padding:7px 3px;font-size:12px}
+ [data-o="week"] .settings-intro h2,[data-o="reg"] .settings-intro h2{font-size:25px}
+ [data-o="oat"] .card,[data-o="paie"] .card{padding:13px}
+ [data-o="oat"] .card-head,[data-o="paie"] .card-head{flex-wrap:wrap}
+ [data-o="oat"] .card-head .tag,[data-o="paie"] .card-head .tag{margin-top:2px}
+ [data-o="reg"] .settings-group>summary{min-height:58px;padding:11px 12px}
+ [data-o="reg"] .settings-group>summary .settings-icon{width:32px;height:32px;flex-basis:32px}
+ [data-o="reg"] .settings-content{padding:0 11px 12px}
+ [data-o="reg"] .settings-subgroup>summary{min-height:52px;padding:10px}
+ [data-o="reg"] .sub-content{padding:10px}
+}
+@media(max-width:390px){
+ [data-o="plan"]>.nav strong,[data-o="oat"]>.nav strong,[data-o="paie"]>.nav strong{font-size:16px}
+ [data-o="plan"]>.nav button,[data-o="oat"]>.nav button,[data-o="paie"]>.nav button{flex-basis:38px;width:38px;min-height:38px}
+ [data-o="plan"]>.grid>.d{min-height:51px}
+ [data-o="plan"] .types button{font-size:11px}
+ [data-o="reg"] .settings-actions button{flex-basis:100%}
+}
