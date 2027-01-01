@@ -455,12 +455,27 @@ function decorateMiniCalendar(){
  const cal=$('dashMiniCal');if(!cal)return;cal.querySelectorAll('[data-mini]').forEach(b=>{const d=b.dataset.mini,e=S.j[d],day=new Date(d+'T12:00:00').getDay();if(day===0||day===6)b.classList.add('mini-weekend');if(e&&e.t==='N')b.classList.add('mini-night');if(e&&G(e.t)){const p=new Date(d+'T12:00:00');p.setDate(p.getDate()-1);const n=new Date(d+'T12:00:00');n.setDate(n.getDate()+1);if(S.j[iso(p)]&&G(S.j[iso(p)].t)||S.j[iso(n)]&&G(S.j[iso(n)].t))b.classList.add('mini-streak')}});
 }
 async function refreshBackupHealth(){
- const el=$('backupHealth');if(!el)return;const local=localStorage.getItem('plan12_local_updated'),cloud=localStorage.getItem('plan12_last_sync'),manual=localStorage.getItem('plan12_last_backup');
+ const el=$('backupHealth');if(!el)return;
+ const local=localStorage.getItem('plan12_local_updated'),cloud=localStorage.getItem('plan12_last_sync'),manual=localStorage.getItem('plan12_last_backup');
  let rows=[];try{rows=await autoBackupReadAll()}catch(e){}
- const age=local?Math.max(0,Math.floor((Date.now()-new Date(local).getTime())/86400000)):null,auto=rows[0]?.stamp,autoBehind=!!(local&&auto&&new Date(auto).getTime()<new Date(local).getTime()-60000),manualBehind=!!(local&&manual&&new Date(manual).getTime()<new Date(local).getTime()-60000);
+ const localMs=Date.parse(local||'')||0,cloudMs=Date.parse(cloud||'')||0;
+ const age=local?Math.max(0,Math.floor((Date.now()-localMs)/86400000)):null,auto=rows[0]?.stamp,autoBehind=!!(local&&auto&&new Date(auto).getTime()<localMs-60000),manualBehind=!!(local&&manual&&new Date(manual).getTime()<localMs-60000);
  const lines=['<strong>État de protection des données</strong>','Dernière modification enregistrée : '+(local?new Date(local).toLocaleString('fr-FR'):'non détectée'),'Copie automatique indépendante : '+(auto?new Date(auto).toLocaleString('fr-FR'):'aucune disponible')+(autoBehind?' · antérieure aux dernières modifications':''),'Synchronisation cloud : '+(cloud?new Date(cloud).toLocaleString('fr-FR'):'aucune synchronisation confirmée'),'Export JSON externe : '+(manual?new Date(manual).toLocaleString('fr-FR')+(manualBehind?' · à actualiser':''):'jamais enregistré')];
  let warning=age===null?'Aucune date de sauvegarde locale détectée.':!rows.length?'⚠ Aucune copie automatique indépendante détectée sur cet appareil.':autoBehind?'⚠ La copie automatique semble antérieure aux dernières modifications : actualise-la ou télécharge un export JSON.':manualBehind?'⚠ L’export JSON externe est plus ancien que le planning actuel : crée une nouvelle copie.':age>=7?'ℹ Aucune modification locale depuis '+age+' jour(s). Vérifie que tes copies restent accessibles.':!navigator.onLine?'⚠ Hors ligne : les données restent sur cet appareil, la synchronisation cloud attend le retour du réseau.':'Protection locale active. Pense à conserver aussi un export JSON hors de l’appareil.';
- el.innerHTML=lines.join('<br>')+'<p class="rhythm-note">'+warning+'</p>';
+ const cloudPending=!!(fbDirty||(localMs&&localMs>cloudMs+1000));
+ let cloudAlert='';
+ if(fbCloudConflict){
+  cloudAlert='<p class="fatigue-item strong"><b>⚠ Conflit cloud à résoudre</b>La sauvegarde locale est conservée et n’a pas été envoyée. Compare les versions avant de choisir laquelle conserver.</p>';
+ }else if(cloudPending){
+  const elapsed=localMs?Math.max(0,Math.floor((Date.now()-localMs)/60000)):0;
+  const duration=elapsed<1?'à l’instant':elapsed<60?'depuis '+elapsed+' min':'depuis '+Math.floor(elapsed/60)+' h '+String(elapsed%60).padStart(2,'0');
+  const detail=!fbReady?'Connecte-toi à ton compte pour lancer la synchronisation.':!navigator.onLine?'Le téléphone est hors ligne : la synchronisation reprendra au retour du réseau.':fbRetryCount>=4?'Plusieurs tentatives ont échoué. Vérifie ta connexion et l’état du service cloud.':'La synchronisation automatique est en attente.';
+  const level=fbRetryCount>=4?'strong':'warn';
+  cloudAlert='<p class="fatigue-item '+level+'"><b>☁ Modifications locales non synchronisées</b>En attente '+duration+'. '+detail+' Tes modifications restent enregistrées sur cet appareil et ne sont pas bloquées.</p>';
+ }else if(fbReady&&fbSyncReady){
+  cloudAlert='<p class="fatigue-item ok"><b>✓ Sauvegarde cloud à jour</b>Les dernières modifications locales sont synchronisées.</p>';
+ }
+ el.innerHTML=lines.join('<br>')+cloudAlert+'<p class="rhythm-note">'+warning+'</p>';
 }
 function enhancedDashboard(y){oldDashboard(y);refreshAdvancedDashboard();refreshNetworkBadge();applyDashboardPrefs();refreshRhythmInsights();refreshFatigueAlerts(y);refreshAnnualOverview(y);decorateMiniCalendar();refreshPayComparison();refreshBackupHealth()}
 dashboard=enhancedDashboard;
@@ -468,6 +483,7 @@ const baseRendu=rendu;rendu=function(){baseRendu();refreshPayComparison();decora
 const baseAutoBackupStatus=autoBackupStatus;autoBackupStatus=function(){baseAutoBackupStatus();refreshBackupHealth()};
 const oldRenderAutoBackups=renderAutoBackups;renderAutoBackups=async function(){await oldRenderAutoBackups();refreshBackupHealth()};
 window.addEventListener('online',refreshBackupHealth);window.addEventListener('offline',refreshBackupHealth);
+setInterval(refreshBackupHealth,60000); // Actualise la durée d’attente cloud sans bloquer la saisie.
 // V88 — contrôles FPH indicatifs et journal des échanges de gardes
 S.legal={dailyRest:12,maxAmplitude:12,...(S.legal||{})};S.exchanges=Array.isArray(S.exchanges)?S.exchanges:[];
 const {shiftIntervals,renderRegulatoryChecks}=window.P12RegulatoryChecks.create({S,G,mn,fmt,$,iso,fmtDate:window.P12Utils.fmtDate});
