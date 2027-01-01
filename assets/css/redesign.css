@@ -572,3 +572,31 @@ body.light-mode .types button.on:hover{
   background:#386c66;
   border-color:#386c66;
 }
+
+
+/* v44 — harmonisation explicite des deux actions du tableau de bord */
+#leavePanel #runLeaveSim,
+#calendarExportPanel #exportIcs{
+  background:#668f87!important;
+  color:#f5fbf8!important;
+  border:1px solid #668f87!important;
+  box-shadow:none!important;
+}
+#leavePanel #runLeaveSim:hover,
+#calendarExportPanel #exportIcs:hover{
+  background:#79a69c!important;
+  color:#fff!important;
+  border-color:#79a69c!important;
+}
+body.light-mode #leavePanel #runLeaveSim,
+body.light-mode #calendarExportPanel #exportIcs{
+  background:#477e78!important;
+  color:#fff!important;
+  border-color:#477e78!important;
+}
+body.light-mode #leavePanel #runLeaveSim:hover,
+body.light-mode #calendarExportPanel #exportIcs:hover{
+  background:#386c66!important;
+  color:#fff!important;
+  border-color:#386c66!important;
+}
