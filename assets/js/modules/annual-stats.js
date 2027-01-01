@@ -1,7 +1,7 @@
 /* Planning 12h — statistiques annuelles isolées de l'application principale. */
 (function (global) {
   'use strict';
-  function create({S,G,totaux,fmt,$}) {
+  function create({S,G,totaux,fmt,$,repos}) {
     if(!document.getElementById('p12AnnualMobileStyles')){
       const style=document.createElement('style');
       style.id='p12AnnualMobileStyles';
@@ -14,6 +14,54 @@
       const addDays=n=>{const d=new Date(easter);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
       const fixed=[year+'-01-01',year+'-05-01',year+'-05-08',year+'-07-14',year+'-08-15',year+'-11-01',year+'-11-11',year+'-12-25'];
       return new Set([...fixed,addDays(1),addDays(39),addDays(50)]);
+    }
+
+    function compareYears(){
+      const a=Number($('compareYearA').value),b=Number($('compareYearB').value);
+      if(!a||!b)return;
+      const summarize=year=>{
+        const entries=Object.entries(S.j).filter(([k,e])=>k.startsWith(year+'-')&&e&&e.t);
+        const work=entries.filter(([k,e])=>G(e.t));
+        const saturday=work.filter(([k])=>new Date(k+'T12:00').getDay()===6).length;
+        const sunday=work.filter(([k])=>new Date(k+'T12:00').getDay()===0).length;
+        const codes={};work.forEach(([k,e])=>codes[e.t]=(codes[e.t]||0)+1);
+        const totals=totaux(year+'-');
+        const leave=typeof repos==='function'?repos(year):[];
+        const findLeave=key=>leave.find(x=>x[0]===key)||[];
+        const ca=findLeave('CA'),rtt=findLeave('RTT'),rc=findLeave('RC'),rp=findLeave('RP'),rh=findLeave('RH');
+        return {year,posts:work.length,hours:totals.r,nights:work.filter(([k,e])=>e.t==='N').length,
+          saturday,sunday,weekend:saturday+sunday,codes,caUsed:Number(ca[2]||0),caEntitled:Number(ca[1]||0),
+          rttUsed:Number(rtt[2]||0),rttEntitled:Number(rtt[1]||0),rcUsed:Number(rc[2]||0),rcEntitled:Number(rc[1]||0),
+          rpUsed:Number(rp[2]||0),rhUsed:Number(rh[2]||0),hoursToRecover:totals.hra,hoursRecovered:totals.hrr};
+      };
+      const x=summarize(a),z=summarize(b);
+      const delta=(v,w)=>{const d=v-w,p=w?d/Math.abs(w)*100:null;return '<span class="annual-compare-delta '+(d>0?'positive':d<0?'negative':'neutral')+'">'+(d>0?'+':'')+fmt(d)+(p===null?'':' ('+(p>0?'+':'')+fmt(p)+' %)')+'</span>'};
+      const count=(label,k,suffix='')=>'<div class="annual-compare-metric"><span>'+label+'</span><strong>'+fmt(x[k])+suffix+'</strong><small>'+fmt(z[k])+suffix+' en '+z.year+' · '+delta(x[k],z[k])+'</small></div>';
+      const metrics=[
+        count('Gardes travaillées','posts'),
+        count('Heures OAT','hours',' h'),
+        count('Nuits','nights'),
+        count('Postes le week-end','weekend'),
+        count('Samedis travaillés','saturday'),
+        count('Dimanches travaillés','sunday')
+      ].join('');
+      const keys=[...new Set([...Object.keys(x.codes),...Object.keys(z.codes)])].sort((u,v)=>u.localeCompare(v,'fr'));
+      const codes=keys.length?'<div class="annual-compare-subtitle">Répartition des postes par code</div><div class="annual-compare-code-list">'+keys.map(k=>'<div><span>'+k+'</span><b>'+fmt(x.codes[k]||0)+'</b><small>'+fmt(z.codes[k]||0)+' en '+z.year+' · '+delta(x.codes[k]||0,z.codes[k]||0)+'</small></div>').join('')+'</div>':'<p class="muted">Aucun poste travaillé sur ces deux années.</p>';
+      const leaves='<div class="annual-compare-subtitle">Congés et récupérations</div><div class="annual-compare-leave-list">'+[
+        ['Congés annuels posés','caUsed','caEntitled'],['RTT utilisés','rttUsed','rttEntitled'],['Repos compensateurs utilisés','rcUsed','rcEntitled'],['Repos de temps partiel utilisés','rpUsed',null],['Repos hebdomadaires saisis','rhUsed',null],['Heures à récupérer','hoursToRecover',null],['Heures récupérées','hoursRecovered',null]
+      ].map(([label,key,ent])=>'<div><span>'+label+'</span><b>'+fmt(x[key])+(ent?' / '+fmt(x[ent]):'')+'</b><small>'+fmt(z[key])+(ent?' / '+fmt(z[ent]):'')+' en '+z.year+' · '+delta(x[key],z[key])+'</small></div>').join('')+'</div>';
+      $('annualCompareResult').innerHTML='<div class="annual-compare-years"><b>'+x.year+'</b><span>comparé à</span><b>'+z.year+'</b></div><div class="annual-compare-grid">'+metrics+'</div>'+codes+leaves+'<p class="annual-compare-note">Les heures OAT et les compteurs sont calculés à partir des journées enregistrées. Les congés et repos affichent les droits calculés lorsqu’ils sont disponibles et les jours saisis.</p>';
+    }
+    function initYearComparator(y){
+      const years=[...new Set([Number(y),...Object.keys(S.j).map(k=>Number(k.slice(0,4))).filter(Number.isFinite)])].sort((a,b)=>b-a);
+      const sa=$('compareYearA'),sb=$('compareYearB');if(!sa||!sb)return;
+      const previousA=Number(sa.value)||Number(y),previousB=Number(sb.value)||years.find(v=>v<Number(y))||Number(y)-1;
+      const options=years.map(v=>'<option value="'+v+'">'+v+'</option>').join('');
+      sa.innerHTML=options;sb.innerHTML=options;
+      sa.value=String(years.includes(previousA)?previousA:Number(y));
+      sb.value=String(years.includes(previousB)?previousB:(years.find(v=>v<Number(y))||years[years.length-1]||Number(y)-1));
+      if(!sa.dataset.bound){sa.addEventListener('change',compareYears);sb.addEventListener('change',compareYears);sa.dataset.bound='1';}
+      compareYears();
     }
     function renderAnnualStats(y){
       const entries=Object.entries(S.j).filter(([k,e])=>k.startsWith(y+'-')&&e&&e.t);
@@ -28,6 +76,7 @@
       const hours=totaux(y+'-').r;
       const cards=[['Postes travaillés',work.length],['Nuits',nights],['Samedis travaillés',saturday],['Dimanches travaillés',sunday],['Jours fériés travaillés',holiday],['Absences / repos saisis',absence],['Heures OAT réalisées',fmt(hours)+' h']];
       $('annualStatsCards').innerHTML=cards.map(([a,b])=>`<div class="stat"><small>${a}</small><strong>${b}</strong></div>`).join('');
+      initYearComparator(y);
       const monthly=[];
       for(let m=0;m<12;m++){
         const pref=y+'-'+String(m+1).padStart(2,'0')+'-';
