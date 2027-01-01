@@ -37,7 +37,7 @@
       $('exportStats').onclick=()=>{
         const csvCell=value=>'"'+String(value??'').replace(/"/g,'""')+'"';
         const totalAbsence=monthly.reduce((n,x)=>n+x.absence,0);
-        const rows=[['Année',y],['Mois','Postes travaillés','Nuits','Postes en week-end','Absences / repos saisis','Heures OAT']];
+        const rows=[['Mois','Postes travaillés','Nuits','Postes en week-end','Absences / repos saisis','Heures OAT']];
         for(const x of monthly)rows.push([x.monthLabel,x.posts,x.nights,x.weekend,x.absence,String(x.hours).replace('.',',')]);
         rows.push(['TOTAL',work.length,nights,weekend,totalAbsence,String(hours).replace('.',',')]);
         const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');
