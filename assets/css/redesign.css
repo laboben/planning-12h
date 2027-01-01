@@ -325,3 +325,40 @@ body.light-mode input::placeholder,body.light-mode textarea::placeholder{color:#
   .backup-status-card #dashCloud>button,
   .backup-status-card>button{padding-inline:4px;font-size:10px}
 }
+
+
+/* v36 — statut de synchronisation immédiatement identifiable dans Paramètres */
+.sync-status{display:grid;gap:8px;margin-top:12px}
+.sync-status #fbStatus{
+ display:flex;align-items:center;gap:9px;min-height:42px;margin:0;padding:10px 12px;
+ border:1px solid var(--line,#344b66);border-radius:12px;background:rgba(120,145,170,.09);
+ color:var(--text,#e8eef7);font-weight:650;line-height:1.35
+}
+.sync-status #fbStatus::before{
+ content:"";flex:0 0 9px;width:9px;height:9px;border-radius:50%;
+ background:#91a0b2;box-shadow:0 0 0 3px rgba(145,160,178,.14)
+}
+.sync-status #fbStatus::after{
+ content:attr(data-sync-label);margin-left:auto;padding:4px 8px;border-radius:999px;
+ background:rgba(145,160,178,.15);color:inherit;font-size:10px;font-weight:750;white-space:nowrap
+}
+.sync-status #fbStatus[data-sync-state="synced"]{border-color:rgba(65,190,135,.38);background:rgba(65,190,135,.09)}
+.sync-status #fbStatus[data-sync-state="synced"]::before{background:#43bd89;box-shadow:0 0 0 3px rgba(67,189,137,.15)}
+.sync-status #fbStatus[data-sync-state="synced"]::after{background:rgba(67,189,137,.16);color:#65d5a5}
+.sync-status #fbStatus[data-sync-state="pending"],
+.sync-status #fbStatus[data-sync-state="checking"]{border-color:rgba(226,173,74,.4);background:rgba(226,173,74,.09)}
+.sync-status #fbStatus[data-sync-state="pending"]::before,
+.sync-status #fbStatus[data-sync-state="checking"]::before{background:#e2ad4a;box-shadow:0 0 0 3px rgba(226,173,74,.16)}
+.sync-status #fbStatus[data-sync-state="pending"]::after,
+.sync-status #fbStatus[data-sync-state="checking"]::after{background:rgba(226,173,74,.16);color:#f0c66f}
+.sync-status #fbStatus[data-sync-state="offline"],
+.sync-status #fbStatus[data-sync-state="conflict"]{border-color:rgba(224,112,103,.42);background:rgba(224,112,103,.09)}
+.sync-status #fbStatus[data-sync-state="offline"]::before,
+.sync-status #fbStatus[data-sync-state="conflict"]::before{background:#df766d;box-shadow:0 0 0 3px rgba(223,118,109,.16)}
+.sync-status #fbStatus[data-sync-state="offline"]::after,
+.sync-status #fbStatus[data-sync-state="conflict"]::after{background:rgba(223,118,109,.16);color:#f19a92}
+.sync-status #fbLastSync{margin:0;padding:0 3px;font-size:12px;line-height:1.5}
+@media(max-width:380px){
+ .sync-status #fbStatus{padding:9px;font-size:12px;gap:7px;flex-wrap:wrap}
+ .sync-status #fbStatus::after{font-size:9px}
+}
