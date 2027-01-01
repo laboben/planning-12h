@@ -522,6 +522,17 @@ async function refreshBackupHealth(){
  }else if(fbReady&&fbSyncReady){
   cloudAlert='<p class="fatigue-item ok"><b>✓ Sauvegarde cloud à jour</b>Les dernières modifications locales sont synchronisées.</p>';
  }
+ const syncEl=$('fbStatus');
+ if(syncEl){
+  let syncState='local',syncLabel='Sauvegarde locale';
+  if(fbCloudConflict){syncState='conflict';syncLabel='Conflit à résoudre';}
+  else if(!navigator.onLine){syncState='offline';syncLabel='Hors ligne';}
+  else if(cloudPending){syncState='pending';syncLabel=fbReady?'Synchronisation en attente':'Connexion requise';}
+  else if(fbReady&&fbSyncReady){syncState='synced';syncLabel='Synchronisé';}
+  else if(fbReady){syncState='checking';syncLabel='Vérification du cloud';}
+  syncEl.dataset.syncState=syncState;
+  syncEl.dataset.syncLabel=syncLabel;
+ }
  el.innerHTML=lines.join('<br>')+cloudAlert+'<p class="rhythm-note">'+warning+'</p>';
 }
 function enhancedDashboard(y){oldDashboard(y);refreshAdvancedDashboard();refreshNetworkBadge();applyDashboardPrefs();refreshRhythmInsights();refreshFatigueAlerts(y);refreshAnnualOverview(y);decorateMiniCalendar();refreshPayComparison();refreshBackupHealth()}
