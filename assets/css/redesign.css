@@ -1233,3 +1233,85 @@ section[data-o="plan"] #mois{margin-top:8px}
  .planning-intro{margin-bottom:12px}
  section[data-o="plan"]>.workspace-section-heading{margin-top:17px}
 }
+
+
+/* V133 — équilibre des grilles et confort de navigation */
+#home .dash-bottom[data-home-section="homeActivity"],
+#home .dash-bottom[data-home-section="homeSummary"]{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:14px;
+}
+#home .dash-bottom[data-home-section="homeActivity"]>.card,
+#home .dash-bottom[data-home-section="homeSummary"]>.card{
+  min-width:0;
+  margin:0;
+}
+#home .dash-bottom[data-home-section="homeSummary"] dl{
+  margin-top:8px;
+}
+#home .advanced-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:12px;
+}
+#home .advanced-panel{min-width:0}
+#home #annualOverviewPanel{grid-column:1/-1}
+#home .dashboard-custom{margin-top:14px}
+section[data-o="plan"] .calendar-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+section[data-o="plan"] .month-report-action{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  margin:10px 0;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--card2);
+}
+section[data-o="plan"] .month-report-action small{
+  color:var(--mut);
+  font-size:11px;
+  line-height:1.4;
+}
+section[data-o="plan"] .batch-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:10px 0 12px;
+}
+section[data-o="plan"] .batch-toolbar>div:first-child{min-width:0;flex:1 1 190px}
+section[data-o="plan"] .batch-toolbar small{display:block;color:var(--mut);font-size:11px;line-height:1.4;margin-top:3px}
+section[data-o="plan"] .batch-actions{display:flex;flex-wrap:wrap;gap:7px}
+section[data-o="plan"] .batch-actions button{min-height:38px;margin:0}
+section[data-o="plan"] .types-tools{margin:8px 0 10px}
+section[data-o="plan"] .types-tools label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+section[data-o="plan"] .types-tools select{flex:1 1 180px;min-width:0}
+body.light-mode section[data-o="plan"] .month-report-action{background:#f7f9fa;border-color:#dce5e9}
+@media(max-width:750px){
+  #home .dash-bottom[data-home-section="homeActivity"],
+  #home .dash-bottom[data-home-section="homeSummary"]{grid-template-columns:minmax(0,1fr);gap:10px}
+  #home .advanced-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  #home #annualOverviewPanel{grid-column:auto}
+  section[data-o="plan"] .month-report-action{align-items:stretch;flex-direction:column}
+  section[data-o="plan"] .month-report-action button{width:100%;margin:0}
+  section[data-o="plan"] .batch-toolbar{align-items:stretch;flex-direction:column}
+  section[data-o="plan"] .batch-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  section[data-o="plan"] .batch-actions #batchApply{grid-column:1/-1}
+}
+@media(max-width:390px){
+  section[data-o="plan"] .batch-actions{grid-template-columns:minmax(0,1fr)}
+  section[data-o="plan"] .batch-actions #batchApply{grid-column:auto}
+}
