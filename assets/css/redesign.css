@@ -1499,3 +1499,56 @@ body.light-mode #cal>.d.multi-selected{
   #cal>.d>span{min-width:21px;min-height:21px;font-size:12px}
   #cal>.d>i{font-size:8px}
 }
+
+
+/* V137 — réduire l'encombrement de l'en-tête sur mobile sans masquer d'action */
+@media(max-width:600px){
+  .app-header{
+    gap:10px;
+    padding:12px;
+    margin-bottom:9px;
+    border-radius:16px;
+  }
+  .header-actions{gap:8px}
+  .header-actions button{
+    min-height:36px;
+    padding:7px 10px;
+    font-size:11px;
+    border-radius:10px;
+  }
+  .brand{gap:10px}
+  .brand-mark{
+    width:40px;
+    height:40px;
+    flex-basis:40px;
+    border-radius:12px;
+    font-size:19px;
+  }
+  .brand-copy .eyebrow{font-size:9px;letter-spacing:.11em}
+  .app-header h1{font-size:clamp(21px,6vw,27px);margin:2px 0}
+  .app-header .subtitle{font-size:11px;line-height:1.35}
+  .header-status{margin-left:50px;margin-top:-5px;font-size:10px;line-height:1.3}
+  #quickSearchCard{
+    padding:8px 10px;
+    margin-bottom:8px!important;
+    border-radius:12px;
+  }
+  #quickSearchCard .row{align-items:end;gap:7px}
+  #quickSearchCard label{font-size:11px;line-height:1.3}
+  #quickSearchCard input{
+    min-height:36px;
+    margin-top:3px;
+    padding:7px 9px;
+    font-size:13px;
+  }
+  #quickSearchCard #clearQuickSearch{
+    min-height:36px;
+    padding:7px 9px;
+    font-size:11px;
+  }
+}
+@media(max-width:360px){
+  .header-actions button{padding:7px 8px;font-size:10px}
+  #quickSearchCard{padding:7px 8px}
+  #quickSearchCard .row{gap:5px}
+}
