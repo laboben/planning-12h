@@ -1552,3 +1552,49 @@ body.light-mode #cal>.d.multi-selected{
   #quickSearchCard{padding:7px 8px}
   #quickSearchCard .row{gap:5px}
 }
+
+
+/* V138 — rendre le défilement horizontal des tableaux d'activité plus lisible */
+[data-o="oat"]>div[style*="overflow-x:auto"],
+[data-o="oat"] #annualStatsTable{
+  max-width:100%;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:var(--acc) var(--card2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--card2);
+}
+[data-o="oat"]>div[style*="overflow-x:auto"] table,
+[data-o="oat"] #annualStatsTable table{
+  margin-top:0;
+}
+[data-o="oat"]>div[style*="overflow-x:auto"]::-webkit-scrollbar,
+[data-o="oat"] #annualStatsTable::-webkit-scrollbar{
+  height:8px;
+}
+[data-o="oat"]>div[style*="overflow-x:auto"]::-webkit-scrollbar-track,
+[data-o="oat"] #annualStatsTable::-webkit-scrollbar-track{
+  background:var(--card2);
+  border-radius:99px;
+}
+[data-o="oat"]>div[style*="overflow-x:auto"]::-webkit-scrollbar-thumb,
+[data-o="oat"] #annualStatsTable::-webkit-scrollbar-thumb{
+  background:var(--acc);
+  border:2px solid var(--card2);
+  border-radius:99px;
+}
+body.light-mode [data-o="oat"]>div[style*="overflow-x:auto"],
+body.light-mode [data-o="oat"] #annualStatsTable{
+  background:#f7f9fa;
+  border-color:#dce5e9;
+  scrollbar-color:#6f9d91 #edf2ef;
+}
+@media(max-width:600px){
+  [data-o="oat"]>div[style*="overflow-x:auto"],
+  [data-o="oat"] #annualStatsTable{border-radius:10px}
+  [data-o="oat"]>div[style*="overflow-x:auto"] table,
+  [data-o="oat"] #annualStatsTable table{font-size:12px}
+}
