@@ -1804,3 +1804,225 @@ body.light-mode #cal>.d.auj{border-color:var(--acc)}
   #cal>.d>i{font-size:9px;min-height:20px}
   #cal>.d.sel,#cal>.d.multi-selected{padding:5px 0 3px}
 }
+
+
+/* V144 — détail de journée : hiérarchie, champs et actions plus lisibles */
+section[data-o="plan"]:has(#jour) > #jour{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  margin:2px 0 9px;
+  padding:9px 13px;
+  border:1px solid color-mix(in srgb,var(--acc) 38%,var(--line));
+  border-radius:12px;
+  background:color-mix(in srgb,var(--acc) 9%,var(--card2));
+  color:var(--ink);
+  font-size:1rem;
+  font-weight:850;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+section[data-o="plan"]:has(#jour) > p.muted{
+  max-width:760px;
+  margin:0 0 10px!important;
+  font-size:12px;
+  line-height:1.5;
+}
+section[data-o="plan"]:has(#jour) #msg{
+  margin:8px 0 10px!important;
+}
+section[data-o="plan"]:has(#jour) > details:not(.exchange-box){
+  margin:0 0 12px!important;
+  padding:8px 11px!important;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--card2);
+}
+section[data-o="plan"]:has(#jour) > details:not(.exchange-box) summary{
+  font-size:12px;
+}
+section[data-o="plan"]:has(#jour) > details:not(.exchange-box) #leg{
+  margin:7px 0 2px!important;
+  line-height:1.5;
+}
+section[data-o="plan"]:has(#jour) > #jusquL,
+section[data-o="plan"]:has(#jour) > label{
+  display:block;
+  min-width:0;
+  margin:10px 0 0!important;
+  padding:10px 11px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--card2);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.4;
+}
+section[data-o="plan"]:has(#jour) > #jusquL input,
+section[data-o="plan"]:has(#jour) > label input{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin-top:6px;
+  min-height:40px;
+  font-size:14px;
+}
+section[data-o="plan"]:has(#jour) > #heures.row{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+  margin:10px 0 0;
+  align-items:stretch;
+}
+section[data-o="plan"]:has(#jour) > #heures label{
+  min-width:0;
+  margin:0;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--card2);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.4;
+}
+section[data-o="plan"]:has(#jour) > #heures input{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  min-width:0;
+  margin-top:6px;
+  min-height:40px;
+  padding:7px 8px;
+  font-size:14px;
+}
+section[data-o="plan"]:has(#jour) > div:has(>#evl){
+  margin-top:12px!important;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--card2);
+}
+section[data-o="plan"]:has(#jour) > div:has(>#evl) > strong{
+  display:block;
+  margin-bottom:8px;
+  font-size:13px;
+}
+section[data-o="plan"]:has(#jour) #evl{
+  display:grid;
+  gap:6px;
+}
+section[data-o="plan"]:has(#jour) #evl>div{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+  margin:0;
+  padding:8px 9px;
+  border-radius:9px;
+  overflow-wrap:anywhere;
+}
+section[data-o="plan"]:has(#jour) #evl>div button{
+  flex:0 0 34px;
+  width:34px;
+  min-height:34px;
+  padding:4px;
+  margin:0;
+}
+section[data-o="plan"]:has(#jour) > div:has(>#evl)>div:last-child{
+  display:flex;
+  align-items:stretch;
+  gap:7px;
+  margin-top:9px!important;
+}
+section[data-o="plan"]:has(#jour) #evn{
+  min-width:0;
+  min-height:40px;
+  font-size:13px;
+}
+section[data-o="plan"]:has(#jour) #eva{
+  flex:0 0 auto;
+  min-height:40px;
+  margin:0;
+  padding:8px 13px;
+}
+section[data-o="plan"]:has(#jour) .exchange-box{
+  margin:12px 0 0;
+  padding:12px;
+  border-radius:12px;
+}
+section[data-o="plan"]:has(#jour) .exchange-box>summary{
+  min-height:28px;
+  font-size:13px;
+  line-height:1.4;
+}
+section[data-o="plan"]:has(#jour) .exchange-content{
+  padding-top:10px;
+}
+section[data-o="plan"]:has(#jour) .exchange-content>p{
+  font-size:12px;
+  line-height:1.5;
+}
+section[data-o="plan"]:has(#jour) .exchange-content .row{
+  gap:9px;
+  align-items:stretch;
+}
+section[data-o="plan"]:has(#jour) .exchange-content label{
+  min-width:0;
+  font-size:12px;
+}
+section[data-o="plan"]:has(#jour) .exchange-content input{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:40px;
+  font-size:13px;
+}
+section[data-o="plan"]:has(#jour) #applyExchange{
+  min-height:42px;
+  margin-top:8px;
+}
+section[data-o="plan"]:has(#jour) #exchangeStatus{
+  font-size:12px;
+  line-height:1.45;
+}
+body.light-mode section[data-o="plan"]:has(#jour) > #jour{
+  background:#eaf4f1;
+  border-color:#c8dfd7;
+  color:#25483f;
+}
+body.light-mode section[data-o="plan"]:has(#jour) > #jusquL,
+body.light-mode section[data-o="plan"]:has(#jour) > label,
+body.light-mode section[data-o="plan"]:has(#jour) > #heures label,
+body.light-mode section[data-o="plan"]:has(#jour) > div:has(>#evl),
+body.light-mode section[data-o="plan"]:has(#jour) > details:not(.exchange-box){
+  background:#f7f9fa;
+  border-color:#dce5e9;
+}
+@media(max-width:700px){
+  section[data-o="plan"]:has(#jour) > #heures.row{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+  }
+  section[data-o="plan"]:has(#jour) > #heures label:last-child{
+    grid-column:1/-1;
+  }
+  section[data-o="plan"]:has(#jour) > #heures label{
+    padding:9px;
+  }
+  section[data-o="plan"]:has(#jour) > #heures input{
+    min-height:42px;
+  }
+  section[data-o="plan"]:has(#jour) .exchange-content .row{
+    grid-template-columns:minmax(0,1fr);
+    gap:7px;
+  }
+}
+@media(max-width:380px){
+  section[data-o="plan"]:has(#jour) > div:has(>#evl)>div:last-child{
+    flex-direction:column;
+  }
+  section[data-o="plan"]:has(#jour) #eva{
+    width:100%;
+  }
+}
