@@ -1598,3 +1598,105 @@ body.light-mode [data-o="oat"] #annualStatsTable{
   [data-o="oat"]>div[style*="overflow-x:auto"] table,
   [data-o="oat"] #annualStatsTable table{font-size:12px}
 }
+
+
+/* V139 — hiérarchie et confort de lecture de l'espace Paie */
+[data-o="paie"] #paie{
+  gap:0 12px;
+  margin:10px 0 16px;
+  padding:5px 12px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--card2);
+}
+[data-o="paie"] #paie dt,
+[data-o="paie"] #paie dd{
+  display:flex;
+  align-items:center;
+  min-width:0;
+  min-height:40px;
+  padding:8px 5px;
+  border-bottom:1px solid var(--line);
+}
+[data-o="paie"] #paie dt{font-size:12px;line-height:1.35}
+[data-o="paie"] #paie dd{
+  justify-content:flex-end;
+  background:transparent;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+[data-o="paie"] #paie dt:last-of-type,
+[data-o="paie"] #paie dd:last-of-type{border-bottom:0}
+[data-o="paie"] .pay-actual-card .row{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:end;
+  gap:12px;
+}
+[data-o="paie"] .pay-actual-card label{min-width:0}
+[data-o="paie"] .pay-actual-card input{
+  box-sizing:border-box;
+  min-height:42px;
+}
+[data-o="paie"] .pay-compare{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:42px;
+  overflow-wrap:anywhere;
+}
+[data-o="paie"] .pay-compare strong{
+  display:block;
+  font-size:14px;
+  line-height:1.35;
+}
+[data-o="paie"] .pay-compare small{
+  display:block;
+  margin-top:5px;
+  color:var(--mut);
+  font-size:10px;
+  line-height:1.4;
+}
+[data-o="paie"] .pay-forecast-card,
+[data-o="paie"] .pay-actual-card,
+[data-o="paie"] .pay-history-card,
+[data-o="paie"] .pay-edit{
+  margin-top:12px!important;
+}
+[data-o="paie"] .pay-history-chart svg{
+  display:block;
+  width:100%;
+  min-width:520px;
+  height:auto;
+}
+body.light-mode [data-o="paie"] #paie{
+  background:#f7f9fa;
+  border-color:#dce5e9;
+}
+body.light-mode [data-o="paie"] .pay-compare{
+  background:#f7f9fa;
+  border-color:#dce5e9;
+}
+@media(max-width:600px){
+  [data-o="paie"] #paie{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:0 8px;
+    padding:3px 9px;
+    border-radius:11px;
+  }
+  [data-o="paie"] #paie dt,
+  [data-o="paie"] #paie dd{
+    min-height:37px;
+    padding:7px 3px;
+  }
+  [data-o="paie"] #paie dt{font-size:11px}
+  [data-o="paie"] #paie dd{font-size:12px}
+  [data-o="paie"] .pay-actual-card .row{
+    grid-template-columns:minmax(0,1fr);
+    gap:9px;
+  }
+  [data-o="paie"] .pay-actual-card .pay-compare{min-height:unset}
+  [data-o="paie"] .pay-forecast-card,
+  [data-o="paie"] .pay-actual-card,
+  [data-o="paie"] .pay-history-card{padding:12px}
+  [data-o="paie"] .pay-history-chart{margin:0 -2px;padding:8px 0}
+}
