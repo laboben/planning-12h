@@ -98,10 +98,8 @@ async function fbInitialSync(){
   }else if(cloudStamp>localStamp||!localStamp){
    await fbApplyCloud(data);fbCloudRevision=currentRevision;localStorage.setItem('plan12_cloud_revision',String(currentRevision));fbSyncReady=true;localStorage.setItem('plan12_last_sync',new Date().toISOString());fbStatus('Planning cloud récupéré. Les prochaines modifications seront synchronisées automatiquement.');
   }else if(localStamp>cloudStamp){
-   // Legacy device with a local timestamp but no proven sync baseline: ask, never guess.
-   const useLocal=confirm('Le planning local semble plus récent que le cloud, mais la base de comparaison n’est pas suffisamment certaine.\n\nOK : envoyer le planning local au cloud.\nAnnuler : récupérer le planning cloud (une copie JSON sera téléchargée).');
-   if(useLocal){fbCloudRevision=currentRevision;fbCloudConflict=false;fbSyncReady=true;fbDirty=true;await fbPush(false)}
-   else{await fbApplyCloud(data);fbCloudRevision=currentRevision;localStorage.setItem('plan12_cloud_revision',String(currentRevision));fbSyncReady=true;localStorage.setItem('plan12_last_sync',new Date().toISOString());fbStatus('Planning cloud récupéré.')}
+   fbCloudRevision=currentRevision;fbCloudConflict=true;fbDirty=true;fbSyncReady=true;
+   fbStatus('⚠ Le planning local semble plus récent que le cloud, mais la base de comparaison est incertaine. Aucune version n’a été remplacée.');setSaveIndicator('error','⚠ Conflit cloud · données locales conservées');showFbConflict();return;
   }else{
    fbCloudRevision=currentRevision;localStorage.setItem('plan12_cloud_revision',String(currentRevision));fbSyncReady=true;fbStatus('Planning déjà synchronisé. Les prochaines modifications seront synchronisées automatiquement.');
   }
@@ -229,7 +227,7 @@ function onglet(v){const mainV=v==='week'?'plan':v;for(const e of document.query
   const d=JSON.parse(raw);
   if(!d||typeof d!=='object'||Array.isArray(d)||!d.j||typeof d.j!=='object'||Array.isArray(d.j))throw new Error('Ce fichier ne contient pas une sauvegarde Planning 12h valide.');
   for(const [date,entry] of Object.entries(d.j)){
-   const parsed=/^\\d{4}-\\d{2}-\\d{2}$/.test(date)?new Date(date+'T12:00:00'):null;
+   const parsed=/^\d{4}-\d{2}-\d{2}$/.test(date)?new Date(date+'T12:00:00'):null;
    if(!parsed||Number.isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==date||!entry||typeof entry!=='object'||Array.isArray(entry)||typeof entry.t!=='string')throw new Error('Le planning contient une journée invalide ('+date+').');
   }
   fbDownloadSafetyCopy('avant-restauration-json');
