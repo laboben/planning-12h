@@ -2026,3 +2026,93 @@ body.light-mode section[data-o="plan"]:has(#jour) > details:not(.exchange-box){
     width:100%;
   }
 }
+
+
+/* V146 — synthèse hebdomadaire : lecture rapide et journées différenciées */
+[data-o="week"] #weekSummaryStats{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px;
+}
+[data-o="week"] #weekSummaryStats .stat{
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ min-height:94px;
+ padding:13px;
+}
+[data-o="week"] #weekSummaryStats .stat small{
+ color:var(--mut);
+ font-size:11px;
+ font-weight:700;
+ line-height:1.35;
+}
+[data-o="week"] #weekSummaryStats .stat strong{
+ font-size:clamp(20px,2.4vw,27px);
+ overflow-wrap:anywhere;
+}
+[data-o="week"] #weekSummaryList{
+ display:grid;
+ gap:8px;
+}
+[data-o="week"] #weekSummaryList .week-day-row{
+ width:100%;
+ min-width:0;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin:0;
+ padding:12px 14px;
+ text-align:left;
+ border:1px solid var(--line);
+ border-left:4px solid transparent;
+ border-radius:12px;
+ background:var(--card2);
+ cursor:pointer;
+}
+[data-o="week"] .week-day-main{display:grid;gap:4px;min-width:0}
+[data-o="week"] .week-day-main>b{
+ color:var(--ink);
+ font-size:13px;
+ font-weight:800;
+ text-transform:capitalize;
+}
+[data-o="week"] .week-day-main>small{
+ color:var(--mut);
+ font-size:11px;
+ line-height:1.4;
+ overflow-wrap:anywhere;
+}
+[data-o="week"] .week-day-code{
+ flex:0 0 auto;
+ min-width:62px;
+ padding:7px 9px;
+ border-radius:9px;
+ background:rgba(120,145,170,.13);
+ color:var(--ink);
+ text-align:center;
+ font-size:12px;
+ font-weight:800;
+}
+[data-o="week"] .week-day-worked{border-left-color:#42b7a5;background:rgba(66,183,165,.07)}
+[data-o="week"] .week-day-absence{border-left-color:#d6a34d;background:rgba(214,163,77,.08)}
+[data-o="week"] .week-day-rest{border-left-color:#8795a7}
+[data-o="week"] .week-day-row:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body.light-mode [data-o="week"] .week-day-worked{background:#eff8f6;border-color:#d5e9e4;border-left-color:#299b88}
+body.light-mode [data-o="week"] .week-day-absence{background:#fbf6ed;border-color:#eee1c7;border-left-color:#c58d32}
+body.light-mode [data-o="week"] .week-day-rest{background:#f5f7fa;border-color:#e0e6ed;border-left-color:#8795a7}
+body.light-mode [data-o="week"] .week-day-code{background:#e8eef4;color:#263b55}
+@media(max-width:600px){
+ [data-o="week"] #weekSummaryStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ [data-o="week"] #weekSummaryStats .stat{min-height:82px;padding:11px}
+ [data-o="week"] #weekSummaryList .week-day-row{padding:11px 10px;gap:8px}
+ [data-o="week"] .week-day-main>b{font-size:12px}
+ [data-o="week"] .week-day-main>small{font-size:10px}
+ [data-o="week"] .week-day-code{min-width:54px;padding:7px 6px;font-size:11px}
+}
+@media(max-width:350px){
+ [data-o="week"] #weekSummaryStats{gap:6px}
+ [data-o="week"] #weekSummaryStats .stat{padding:9px}
+}
