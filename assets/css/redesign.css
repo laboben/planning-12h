@@ -1404,3 +1404,98 @@ section[data-o="plan"] .types-tools select{
     max-width:100%;
   }
 }
+
+
+/* V136 — confort de lecture et de toucher du calendrier mobile */
+#cal{
+  align-items:stretch;
+  grid-auto-rows:minmax(58px,auto);
+}
+#cal>b{
+  display:grid;
+  place-items:center;
+  min-height:28px;
+  padding:3px 0;
+  color:var(--mut);
+  font-size:clamp(10px,2.7vw,12px);
+  font-weight:800;
+  letter-spacing:.04em;
+}
+#cal>.d{
+  min-width:0;
+  min-height:58px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  padding:7px 3px 5px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--card2);
+  box-shadow:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#cal>.d>span{
+  display:grid;
+  place-items:center;
+  min-width:23px;
+  min-height:23px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:750;
+  line-height:1;
+}
+#cal>.d>i{
+  display:block;
+  width:100%;
+  min-height:19px;
+  padding:3px 1px;
+  border-radius:6px;
+  font-size:clamp(9px,2.5vw,11px);
+  line-height:1.2;
+  text-align:center;
+}
+#cal>.d.sel{
+  border:2px solid var(--acc);
+  padding:6px 2px 4px;
+  background:var(--accent-soft);
+}
+#cal>.d.auj>span{
+  background:var(--accent-soft);
+  color:var(--acc);
+}
+#cal>.d.multi-selected{
+  outline:2px solid var(--acc);
+  outline-offset:1px;
+  background:var(--accent-soft)!important;
+}
+#cal>.d:focus-visible{
+  position:relative;
+  z-index:1;
+  outline:3px solid var(--acc);
+  outline-offset:2px;
+}
+body.light-mode #cal>.d{
+  background:#f2f6f5;
+  border-color:#dce6e2;
+  color:#263b3b;
+}
+body.light-mode #cal>.d.sel,
+body.light-mode #cal>.d.multi-selected{
+  background:#e4f2ee!important;
+  border-color:#57998c;
+}
+@media(max-width:600px){
+  #cal{gap:4px;grid-auto-rows:minmax(60px,auto)}
+  #cal>.d{min-height:60px;padding:7px 2px 5px;border-radius:10px}
+  #cal>.d>span{font-size:13px}
+  #cal>.d>i{min-height:18px;font-size:9px;padding:3px 0}
+  #cal>.d.sel{padding:6px 1px 4px}
+}
+@media(max-width:360px){
+  #cal{gap:3px;grid-auto-rows:minmax(56px,auto)}
+  #cal>.d{min-height:56px;padding:6px 1px 4px}
+  #cal>.d>span{min-width:21px;min-height:21px;font-size:12px}
+  #cal>.d>i{font-size:8px}
+}
