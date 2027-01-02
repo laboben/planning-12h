@@ -1174,3 +1174,26 @@ body.light-mode .annual-compare-disclosure{background:#f7f9fa;border-color:#dce5
 .pay-accuracy-note,.pay-accuracy-empty{margin:11px 0 0;color:var(--mut);font-size:10px;line-height:1.5}
 body.light-mode .pay-accuracy-metrics>div{background:#f7f9fa;border-color:#dce5e9}
 @media(max-width:600px){.pay-accuracy-card{padding:12px}.pay-accuracy-metrics{gap:6px}.pay-accuracy-metrics>div{padding:8px}.pay-accuracy-metrics strong{font-size:16px}.pay-accuracy-row{grid-template-columns:1fr 1fr;gap:4px 8px}.pay-accuracy-row span:nth-child(2),.pay-accuracy-row span:nth-child(3){font-size:10px}.pay-accuracy-row b{text-align:left}}
+
+
+/* v130 — coquille de navigation unifiée et responsive */
+main{padding-bottom:36px}
+.tabs{display:flex;align-items:stretch;justify-content:space-between;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 0 auto;min-width:0;white-space:nowrap}
+.tabs .tab-icon{display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+.plan-subnav{display:flex;align-items:center;gap:7px;margin:-8px 0 17px;padding:5px;border:1px solid var(--line);border-radius:13px;background:var(--card2)}
+.plan-subnav[hidden]{display:none}
+.plan-subnav button{min-height:36px;padding:7px 13px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--mut);font-size:12px;font-weight:700}
+.plan-subnav button[aria-pressed="true"]{background:var(--accent-soft);border-color:rgba(121,167,245,.3);color:var(--ink)}
+body.light-mode .plan-subnav{background:#f4f7f5;border-color:#e0e9e4}
+body.light-mode .plan-subnav button[aria-pressed="true"]{background:#e5f1ed;border-color:#c7ded5;color:#326d64}
+@media(max-width:600px){
+ main{padding-bottom:28px}
+ .tabs{position:sticky;top:4px;justify-content:flex-start;gap:4px;padding:5px;margin-bottom:12px}
+ .tabs button{flex:0 0 auto;min-width:78px;min-height:46px;padding:7px 10px;gap:5px;font-size:11px}
+ .tabs .tab-icon{font-size:15px}
+ .plan-subnav{position:sticky;top:57px;z-index:19;margin:-4px 0 12px}
+ .plan-subnav button{flex:1}
+}
+@media(min-width:601px){.tabs button{min-width:110px}}
