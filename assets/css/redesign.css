@@ -1217,3 +1217,19 @@ body.light-mode .plan-subnav button[aria-pressed="true"]{background:#e5f1ed;bord
 .settings-section-kicker{color:var(--accent,#20d3e2);font-size:.68rem;font-weight:800;letter-spacing:.12em}
 .settings-tools-heading{margin-top:26px}
 @media(max-width:600px){.workspace-section-heading{margin-top:19px;gap:9px}.workspace-section-index{flex-basis:30px;width:30px;height:30px;border-radius:9px}.workspace-section-heading p{font-size:.78rem}.workspace-intro{margin-bottom:14px}}
+
+
+/* V132 — hiérarchie des espaces Accueil et Planning */
+.home-section-heading{margin-top:24px}
+.home-section-heading:first-of-type{margin-top:18px}
+.planning-intro{margin:2px 0 16px}
+section[data-o="plan"]>.workspace-section-heading{margin-top:20px}
+section[data-o="plan"]>.workspace-section-heading:first-child{margin-top:0}
+section[data-o="plan"]>.workspace-section-heading+ .card{margin-top:0!important}
+section[data-o="plan"] #jour{display:block;margin:0 0 8px;font-size:1.05rem;letter-spacing:-.02em}
+section[data-o="plan"] #mois{margin-top:8px}
+@media(max-width:600px){
+ .home-section-heading{margin-top:19px}
+ .planning-intro{margin-bottom:12px}
+ section[data-o="plan"]>.workspace-section-heading{margin-top:17px}
+}
