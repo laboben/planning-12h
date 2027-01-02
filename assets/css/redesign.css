@@ -2116,3 +2116,36 @@ body.light-mode [data-o="week"] .week-day-code{background:#e8eef4;color:#263b55}
  [data-o="week"] #weekSummaryStats{gap:6px}
  [data-o="week"] #weekSummaryStats .stat{padding:9px}
 }
+
+
+/* V147 — comparaison visuelle des gardes et historique des échanges */
+section[data-o="plan"] .exchange-preview{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}
+section[data-o="plan"] .exchange-preview-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+section[data-o="plan"] .exchange-preview-card.is-worked{border-color:color-mix(in srgb,#36a783 45%,var(--line))}
+section[data-o="plan"] .exchange-preview-card.is-rest{border-color:var(--line);opacity:.88}
+section[data-o="plan"] .exchange-preview-top{display:flex;justify-content:space-between;gap:5px;align-items:center;font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--mut)}
+section[data-o="plan"] .exchange-preview-top span{padding:3px 6px;border-radius:20px;background:var(--card2);font-size:9px}
+section[data-o="plan"] .exchange-preview-date{font-size:12px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+section[data-o="plan"] .exchange-preview-code{font-size:25px;line-height:1.1;letter-spacing:-.03em;color:var(--ink)}
+section[data-o="plan"] .exchange-preview-times{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+section[data-o="plan"] .exchange-preview-arrow{font-size:22px;font-weight:800;color:var(--accent);padding:0 2px}
+section[data-o="plan"] .exchange-history-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:5px;margin:14px 0 7px}
+section[data-o="plan"] .exchange-history-heading .muted{font-size:11px}
+section[data-o="plan"] .exchange-log{display:grid;gap:7px}
+section[data-o="plan"] .exchange-log-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+section[data-o="plan"] .exchange-log-item>span{display:grid;gap:4px;min-width:0}
+section[data-o="plan"] .exchange-log-item b{font-size:12px;line-height:1.4;color:var(--ink)}
+section[data-o="plan"] .exchange-log-item small{font-size:11px;line-height:1.4;color:var(--mut);overflow-wrap:anywhere}
+section[data-o="plan"] .exchange-log-item button{flex:0 0 auto;min-height:36px;padding:7px 10px;font-size:11px}
+section[data-o="plan"] .exchange-older-history{margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+section[data-o="plan"] .exchange-older-history>summary{padding:2px;font-size:12px}
+section[data-o="plan"] .exchange-older-history .exchange-log-item{margin-top:7px}
+@media(max-width:520px){
+ section[data-o="plan"] .exchange-preview{grid-template-columns:minmax(0,1fr);gap:7px;padding:9px}
+ section[data-o="plan"] .exchange-preview-card{padding:10px}
+ section[data-o="plan"] .exchange-preview-code{font-size:22px}
+ section[data-o="plan"] .exchange-preview-arrow{justify-self:center;transform:rotate(90deg);font-size:19px;line-height:1}
+ section[data-o="plan"] .exchange-log-item{align-items:flex-start;flex-direction:column}
+ section[data-o="plan"] .exchange-log-item button{width:100%}
+}
+body.light-mode section[data-o="plan"] .exchange-preview-card{background:#fff}
