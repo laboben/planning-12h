@@ -473,8 +473,19 @@ function renderHomeDashboardPreferenceForm(prefs=readHomeDashboardPrefs()){
 function applyHomeSectionPrefs(prefs=readHomeDashboardPrefs()){
  const host=$('homeDashboardSections');if(!host)return;
  const visible=prefs.visible||{},order=normalizedHomeOrder(prefs.order);
- order.forEach(id=>{const el=host.querySelector('[data-home-section="'+id+'"]');if(el)host.appendChild(el)});
- order.forEach(id=>{const el=host.querySelector('[data-home-section="'+id+'"]');if(el)el.hidden=visible[id]===false});
+ order.forEach(id=>{
+  const heading=host.querySelector('[data-home-heading="'+id+'"]');
+  const section=host.querySelector('[data-home-section="'+id+'"]');
+  if(heading)host.appendChild(heading);
+  if(section)host.appendChild(section);
+ });
+ order.forEach(id=>{
+  const heading=host.querySelector('[data-home-heading="'+id+'"]');
+  const section=host.querySelector('[data-home-section="'+id+'"]');
+  const isHidden=visible[id]===false;
+  if(heading)heading.hidden=isHidden;
+  if(section)section.hidden=isHidden;
+ });
 }
 function loadHomeDashboardPreferences(){const prefs=readHomeDashboardPrefs();renderHomeDashboardPreferenceForm(prefs);applyHomeSectionPrefs(prefs)}
 function moveHomeDashboardPreference(button){const row=button.closest('[data-home-preference-row]'),form=button.closest('#homeDashboardPreferencesForm');if(!row||!form)return;if(button.dataset.homeSectionMove==='up'&&row.previousElementSibling)row.parentNode.insertBefore(row,row.previousElementSibling);if(button.dataset.homeSectionMove==='down'&&row.nextElementSibling)row.parentNode.insertBefore(row.nextElementSibling,row);updateHomeMoveButtons(form)}
