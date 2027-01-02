@@ -1197,3 +1197,10 @@ body.light-mode .plan-subnav button[aria-pressed="true"]{background:#e5f1ed;bord
  .plan-subnav button{flex:1}
 }
 @media(min-width:601px){.tabs button{min-width:110px}}
+
+
+/* v130.1 — réactivation explicite de la navigation principale */
+#tabs{display:flex!important;visibility:visible!important;opacity:1!important}
+#tabs>button{display:flex!important;visibility:visible!important}
+@media(min-width:601px){#tabs{width:100%;max-width:none}#tabs>button{flex:1 1 0;min-width:0}}
+@media(max-width:600px){#tabs{width:100%;max-width:100%;overflow-x:auto}#tabs>button{flex:1 0 auto;min-width:66px}}
